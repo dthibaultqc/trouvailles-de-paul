@@ -1,14 +1,11 @@
 /**
- * Les billets marqués « exemple » ne paraissent qu'en aperçu et en local.
- * En production Vercel (ou PUBLICATION=production), ils sont exclus.
+ * Les billets marqués « exemple » ne sont jamais publiés.
+ * Les modèles restent dans exemples/, hors du build.
  */
 export function inclureExemples() {
-  if (process.env.PUBLICATION === 'production') return false;
-  if (process.env.PUBLICATION === 'preview') return true;
-  if (process.env.VERCEL_ENV === 'production') return false;
-  return true;
+  return false;
 }
 
 export function estProductionPublique() {
-  return !inclureExemples();
+  return true;
 }

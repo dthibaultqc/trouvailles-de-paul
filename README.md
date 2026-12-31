@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-En local et en aperçu, le billet marqué `exemple` est visible. En production (`PUBLICATION=production` ou `VERCEL_ENV=production`), il est exclu. Tant qu'aucun vrai billet n'est publié, l'accueil affiche « Premier billet samedi à 8 h ».
+Le site ne publie que les billets de `billets/`. Les modèles restent dans `exemples/` et ne sont pas construits. Tant qu'aucun billet n'est publié, l'accueil garde la photo de Paul et affiche « Mon premier billet arrive samedi 2 janvier à 8 h ».
 
 Le site est public, avec `noindex` au départ.
 

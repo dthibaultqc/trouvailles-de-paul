@@ -60,6 +60,19 @@ test('accepte un billet valide', async () => {
   assert.equal(resultat.ok, true, resultat.erreurs.join('\n'));
 });
 
+test('accepte un dossier de billets vide', async () => {
+  const racine = await mkdtemp(path.join(tmpdir(), 'billets-vides-'));
+  const dossier = path.join(racine, 'billets');
+  await mkdir(dossier);
+  try {
+    const resultat = await validerDossier(dossier);
+    assert.equal(resultat.ok, true, resultat.erreurs.join('\n'));
+    assert.equal(resultat.fichiers, 0);
+  } finally {
+    await rm(racine, { recursive: true, force: true });
+  }
+});
+
 test('échoue si un spécial n\'a pas d\'épicerie', async () => {
   const billet = billetValide();
   delete billet.trouvailles[0].magasin;

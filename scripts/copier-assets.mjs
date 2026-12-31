@@ -11,7 +11,10 @@ const destinations = [
 for (const destination of destinations) {
   await mkdir(path.dirname(destination), { recursive: true });
   try {
-    await cp(source, destination, { recursive: true });
+    await cp(source, destination, {
+      recursive: true,
+      filter: (chemin) => !chemin.split('/').some((partie) => partie.startsWith('.')),
+    });
   } catch (erreur) {
     if (erreur && erreur.code === 'ENOENT') continue;
     throw erreur;

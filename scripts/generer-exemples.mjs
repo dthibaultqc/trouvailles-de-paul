@@ -132,8 +132,8 @@ const autres = [
   }),
 ];
 
-await writeFile('billets/2026-12-26.json', JSON.stringify(principal, null, 2) + '\n');
+await writeFile('exemples/billets/2026-12-26.json', JSON.stringify(principal, null, 2) + '\n');
 for (const item of autres) {
-  await writeFile(`billets/${item.semaine}.json`, JSON.stringify(item, null, 2) + '\n');
+  await writeFile(`exemples/billets/${item.semaine}.json`, JSON.stringify(item, null, 2) + '\n');
 }
-console.log('4 billets EXEMPLE écrits.');
+console.log('4 billets EXEMPLE écrits dans exemples/billets, hors publication.');

@@ -35,7 +35,9 @@ const index = billets.map((billet) => ({
       <span class="eyebrow"><span class="eyebrow-dot"></span>Carnet complet</span>
       <h1 style="margin-top:8px;">Les archives de Paul</h1>
       <p style="margin:10px 0 0; max-width:62ch; color:var(--ink-muted); font-size:1.05rem;">
-        Tous les billets restent ici, sans date d'expiration. Cherchez un ingrédient ou une épicerie. La recherche se fait dans votre navigateur.
+        {billets.length === 0
+          ? 'Les archives s’ouvriront avec mon premier billet. Rien n’est encore publié.'
+          : 'Tous les billets restent ici, sans date d’expiration. Cherchez un ingrédient ou une épicerie. La recherche se fait dans votre navigateur.'}
       </p>
     </div>
   </section>
@@ -44,8 +46,8 @@ const index = billets.map((billet) => ({
     <div class="container">
       {billets.length === 0 ? (
         <section class="vide-billet">
-          <h2>Premier billet samedi à 8 h</h2>
-          <p>Les archives s'ouvriront dès le premier vrai billet de Paul.</p>
+          <h2>Mon premier billet arrive samedi 2 janvier à 8 h</h2>
+          <p>Je n’ai encore rien publié. Reviens samedi matin : les archives commenceront avec ce premier billet.</p>
         </section>
       ) : (
         <>

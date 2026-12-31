@@ -1,6 +1,8 @@
 # Publier le billet du samedi
 
-Ce guide est pour Paul. Chaque samedi matin, tu publies un billet en ajoutant **un seul fichier** dans le dépôt `dthibaultqc/trouvailles-de-paul`, avec le connecteur GitHub du compte `dthibaultqc`.
+Ce guide est pour Paul. Chaque samedi matin, tu publies un billet en ajoutant le fichier du billet et les photos des recettes originales dans le dépôt `dthibaultqc/trouvailles-de-paul`, avec le connecteur GitHub du compte `dthibaultqc`.
+
+Le premier vrai billet est prévu le samedi 2 janvier 2027, à 8 h, heure de l'Est. Tant qu'il n'est pas publié, le site reste en ligne avec la photo de Paul et le message d'attente. Les billets EXEMPLE du dossier `exemples/` ne sont pas publiés.
 
 Le schéma JSON est dans [`schema/billet.schema.json`](schema/billet.schema.json). La validation réelle, plus stricte que le schéma, est faite par `npm run valider`.
 
@@ -64,7 +66,8 @@ Règles importantes :
 - Le fichier photo d'une recette originale doit exister dans la même pull request, en 4:3, environ 400 Ko maximum.
 - Le prix spécial doit être plus bas que le prix régulier, avec la même unité.
 - Aucune information personnelle : pas de nom réel, pas de courriel, pas de téléphone.
-- N'inclus pas `"exemple": true` dans un vrai billet. Les exemples ne se publient pas tout seuls.
+- N'inclus pas `"exemple": true` dans un vrai billet. Un billet marqué exemple n'est jamais publié.
+- Les modèles de démonstration sont dans `exemples/`. Ne les copie pas dans `billets/`.
 
 ## Exemple complet
 
@@ -129,6 +132,7 @@ Les prix ci-dessous montrent seulement le format. Un vrai billet reprend les pri
       "type": "semaine",
       "temps": 25,
       "original": true,
+      "photo": "assets/billets/2027-01-02/filet-porc-brocoli.jpg",
       "ingredients_en_special": [
         {
           "item": "filet de porc",
