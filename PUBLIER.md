@@ -66,6 +66,7 @@ Règles importantes :
 - Le fichier photo d'une recette originale doit exister dans la même pull request, en 4:3, environ 400 Ko maximum.
 - Le prix spécial doit être plus bas que le prix régulier, avec la même unité.
 - Aucune information personnelle : pas de nom réel, pas de courriel, pas de téléphone.
+- Tu cherches toujours les circulaires des épiceries de Terrebonne : IGA, Maxi, Super C et Metro. Dans un billet publié, le nom de la ville ne doit jamais apparaître. Écris « Lanaudière ».
 - N'inclus pas `"exemple": true` dans un vrai billet. Un billet marqué exemple n'est jamais publié.
 - Les modèles de démonstration sont dans `exemples/`. Ne les copie pas dans `billets/`.
 
@@ -77,7 +78,7 @@ Les prix ci-dessous montrent seulement le format. Un vrai billet reprend les pri
 {
   "semaine": "2027-01-02",
   "titre": "Saumon, poulet et un mijoté pour la fin de semaine",
-  "intro": "Bon samedi ! J'ai fait le tour des circulaires de Terrebonne. Voici ce que je garderais cette semaine, avec des soupers pour deux.",
+  "intro": "Bon samedi ! J'ai fait le tour des circulaires de Lanaudière. Voici ce que je garderais cette semaine, avec des soupers pour deux.",
   "circulaires": {
     "debut": "2026-12-31",
     "fin": "2027-01-06"
@@ -213,4 +214,5 @@ Erreurs fréquentes :
 - une recette tierce n'a pas d'url externe ;
 - une recette complète n'a pas `original: true` ;
 - la photo d'une recette originale est absente ou trop lourde ;
-- le texte contient un nom, un courriel ou un téléphone.
+- le texte contient un nom, un courriel ou un téléphone ;
+- le texte contient « Terrebonne » : un billet publié doit dire « Lanaudière ».

@@ -31,6 +31,9 @@ function texteContientInfosPerso(texte) {
   }
   if (COURRIEL.test(texte)) problemes.push('adresse courriel interdite');
   if (TELEPHONE.test(texte)) problemes.push('numéro de téléphone interdit');
+  if (/terrebonne/i.test(texte)) {
+    problemes.push('le nom de la ville est interdit dans un billet publié : dis « Lanaudière »');
+  }
   return problemes;
 }
 

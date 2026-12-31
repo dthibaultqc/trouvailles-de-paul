@@ -7,6 +7,6 @@ export const MENTION_PRIX =
 export const NOM_PAUL = 'Paul';
 
 export const PRESENTATION_COURTE =
-  'Je suis Paul, cuisinier du quotidien. Chaque samedi, je fouille les circulaires des épiceries de Terrebonne et je vous propose des recettes pour deux, pensées pour bien manger sans trop dépenser.';
+  'Je suis Paul, cuisinier du quotidien. Chaque samedi, je fouille les circulaires des épiceries de Lanaudière et je vous propose des recettes pour deux, pensées pour bien manger sans trop dépenser.';
 
 export const TYPES_RECETTE = ['semaine', 'fin-de-semaine', 'occasion'];

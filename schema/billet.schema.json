@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Billet des trouvailles de Paul",
+  "description": "Paul relève les circulaires des épiceries de Terrebonne (IGA, Maxi, Super C, Metro). Le texte d'un billet publié ne doit jamais contenir « Terrebonne » : on dit « Lanaudière ».",
   "type": "object",
   "required": ["semaine", "titre", "intro", "circulaires", "trouvailles", "recettes"],
   "properties": {

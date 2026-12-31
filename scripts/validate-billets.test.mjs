@@ -158,6 +158,14 @@ test('échoue si une recette originale n\'a pas de photo', async () => {
   assert.match(resultat.erreurs.join('\n'), /photo/);
 });
 
+test('échoue si le texte contient Terrebonne', async () => {
+  const billet = billetValide();
+  billet.intro = 'EXEMPLE : les circulaires de Terrebonne.';
+  const resultat = await avecDossier(billet);
+  assert.equal(resultat.ok, false);
+  assert.match(resultat.erreurs.join('\n'), /Lanaudière/);
+});
+
 test('échoue si le texte contient un nom personnel', async () => {
   const billet = billetValide();
   billet.intro = 'EXEMPLE écrit pour Caroline.';
