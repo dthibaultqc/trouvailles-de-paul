@@ -157,11 +157,15 @@ export async function validerDossier(dossier = DOSSIER) {
     if (!billet.circulaires?.debut || !billet.circulaires?.fin) {
       erreurs.push(erreur(nom, 'circulaires.debut et circulaires.fin sont obligatoires'));
     } else {
-      const samedi = jourUtc(dateBillet);
+      const jourBillet = jourUtc(dateBillet);
       const debut = jourUtc(billet.circulaires.debut);
       const fin = jourUtc(billet.circulaires.fin);
-      if (!samedi || samedi.getUTCDay() !== 6) {
-        erreurs.push(erreur(nom, 'la semaine doit être un samedi'));
+      const samediArchive = Boolean(jourBillet && jourBillet.getUTCDay() === 6 && dateBillet <= '2027-01-02');
+      const jeudiNouveau = Boolean(jourBillet && jourBillet.getUTCDay() === 4 && dateBillet >= '2027-01-07');
+      if (!samediArchive && !jeudiNouveau) {
+        erreurs.push(
+          erreur(nom, 'la semaine doit être un samedi jusqu’au 2027-01-02 inclus, puis un jeudi à partir du 2027-01-07'),
+        );
       }
       if (!debut || debut.getUTCDay() !== 4) {
         erreurs.push(erreur(nom, 'circulaires.debut doit être un jeudi'));
@@ -172,8 +176,8 @@ export async function validerDossier(dossier = DOSSIER) {
       if (debut && fin && fin.getTime() - debut.getTime() !== 6 * 24 * 60 * 60 * 1000) {
         erreurs.push(erreur(nom, 'les circulaires doivent aller du jeudi au mercredi suivant'));
       }
-      if (samedi && debut && fin && (samedi < debut || samedi > fin)) {
-        erreurs.push(erreur(nom, 'le samedi du billet doit tomber dans la période des circulaires'));
+      if (jourBillet && debut && fin && (jourBillet < debut || jourBillet > fin)) {
+        erreurs.push(erreur(nom, 'la date du billet doit tomber dans la période des circulaires'));
       }
     }
 
