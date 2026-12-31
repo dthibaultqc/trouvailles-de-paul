@@ -1,0 +1,22 @@
+{
+  "name": "trouvailles-de-paul",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validate-billets.mjs",
+    "test": "node --test scripts/validate-billets.test.mjs",
+    "build": "node scripts/validate-billets.mjs && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^6.0.3",
+    "@fontsource/source-sans-3": "^6.0.2",
+    "astro": "^7.5.5"
+  }
+}

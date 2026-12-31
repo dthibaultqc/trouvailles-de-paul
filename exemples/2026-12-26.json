@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-26",
+  "titre": "EXEMPLE — Les trouvailles de Paul",
+  "intro": "Ceci est un billet d'exemple, clairement marqué EXEMPLE. Il n'est pas publié. Le vrai premier billet de Paul arrivera un samedi à 8 h, heure de l'Est. En attendant, voici à quoi ressemblera une semaine : un mot d'intro, les spéciaux des épiceries de Terrebonne, puis quelques recettes pour deux.",
+  "periodeCirculaire": {
+    "debut": "2026-12-24",
+    "fin": "2026-12-30"
+  },
+  "speciaux": [
+    {
+      "epicerie": "IGA",
+      "produit": "Hauts de cuisse de poulet",
+      "prix": "7,99 $",
+      "format": "environ 1,2 kg",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Je les garde pour un soir pressé : ça dore vite et ça pardonne tout."
+    },
+    {
+      "epicerie": "IGA",
+      "produit": "Citrons",
+      "prix": "2,99 $",
+      "format": "sac de 2 lb",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Un filet de citron réveille le poulet, les lentilles et même une salade toute simple."
+    },
+    {
+      "epicerie": "Maxi",
+      "produit": "Lentilles sèches",
+      "prix": "2,49 $",
+      "format": "900 g",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Le sac dure plusieurs repas. J'en fais une soupe le mardi et un dhal le jeudi."
+    },
+    {
+      "epicerie": "Maxi",
+      "produit": "Carottes",
+      "prix": "1,99 $",
+      "format": "sac de 2 lb",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Râpées, rôties ou dans le bouillon : elles suivent toute la semaine."
+    },
+    {
+      "epicerie": "Super C",
+      "produit": "Pommes de terre grelots",
+      "prix": "3,49 $",
+      "format": "sac de 3 lb",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Pour la fin de semaine, je les mets autour d'un poulet et j'oublie le four une heure."
+    },
+    {
+      "epicerie": "Super C",
+      "produit": "Yogourt nature",
+      "prix": "3,99 $",
+      "format": "750 g",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Une cuillerée dans la sauce, une autre au déjeuner. Rien ne se perd."
+    },
+    {
+      "epicerie": "Metro",
+      "produit": "Saumon frais",
+      "prix": "12,99 $",
+      "format": "portion de 250 g",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Deux portions, pas plus. Un beau repas de samedi sans en faire trop."
+    },
+    {
+      "epicerie": "Metro",
+      "produit": "Épinards",
+      "prix": "2,99 $",
+      "format": "142 g",
+      "periode": "Du 24 au 30 décembre 2026",
+      "commentaire": "Je les tombe à la poêle en trois minutes, avec l'ail et le citron."
+    }
+  ],
+  "recettes": [
+    {
+      "titre": "Cuisses de poulet au citron et au paprika",
+      "description": "Je glisse le citron sous la peau et je laisse le four travailler. C'est prêt avant que la table soit mise.",
+      "tempsMinutes": 30,
+      "moment": "semaine",
+      "speciauxUtilises": ["Hauts de cuisse de poulet", "Citrons"],
+      "ingredients": ["poulet", "citron", "paprika", "ail"],
+      "lien": "https://www.ricardocuisine.com/recettes/4727-cuisses-de-poulet-au-citron-et-au-paprika"
+    },
+    {
+      "titre": "Soupe aux courgettes, lentilles, gingembre et coriandre",
+      "description": "Quand il fait froid, je veux un bol chaud en moins d'une demi-heure. Les lentilles en spécial font le travail.",
+      "tempsMinutes": 30,
+      "moment": "semaine",
+      "speciauxUtilises": ["Lentilles sèches", "Carottes"],
+      "ingredients": ["lentilles", "courgette", "gingembre", "coriandre", "carottes"],
+      "lien": "https://www.troisfoisparjour.com/fr/recettes/plats-principaux/soupes-plats/soupe-aux-courgettes-aux-lentilles-au-gingembre-a-la-coriandre/"
+    },
+    {
+      "titre": "Dhal de lentilles et lait de coco",
+      "description": "Je fais revenir l'oignon, j'ajoute le cari, et le reste mijote pendant que je range l'épicerie.",
+      "tempsMinutes": 30,
+      "moment": "semaine",
+      "speciauxUtilises": ["Lentilles sèches"],
+      "ingredients": ["lentilles", "lait de coco", "cari", "oignon"],
+      "lien": "https://www.troisfoisparjour.com/fr/recettes/entrees/soupes/dhal-de-lentilles-lait-de-coco/"
+    },
+    {
+      "titre": "Poulet au chorizo et au citron",
+      "description": "Pour la fin de semaine, j'ouvre le poulet à plat, j'ajoute les grelots, et je laisse dorer sans me presser.",
+      "tempsMinutes": 90,
+      "moment": "fin-de-semaine",
+      "speciauxUtilises": ["Pommes de terre grelots", "Citrons"],
+      "ingredients": ["poulet", "chorizo", "citron", "pommes de terre", "tomates"],
+      "lien": "https://www.ricardocuisine.com/recettes/6647-poulet-au-chorizo-et-au-citron"
+    },
+    {
+      "titre": "Poulet rôti au citron et aux deux céleris",
+      "description": "Un poulet, des carottes, un peu de patience. Je sers ça le dimanche, avec le jus de cuisson.",
+      "tempsMinutes": 120,
+      "moment": "fin-de-semaine",
+      "speciauxUtilises": ["Carottes", "Citrons"],
+      "ingredients": ["poulet", "citron", "céleri", "carottes", "céleri-rave"],
+      "lien": "https://www.ricardocuisine.com/recettes/7394-poulet-roti-au-citron-et-aux-deux-celeris"
+    }
+  ]
+}

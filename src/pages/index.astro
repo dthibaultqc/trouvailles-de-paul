@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PaulHero from '../components/PaulHero.astro';
+import BilletView from '../components/BilletView.astro';
+import { chargerBilletsPublies, chargerExemples, exemplesAutorises } from '../lib/billets';
+import { formaterDateLongue } from '../lib/format';
+
+const billets = await chargerBilletsPublies();
+const billetSemaine = billets[0];
+const exemples = await chargerExemples();
+const montrerExemple = exemplesAutorises() && exemples.length > 0;
+---
+
+<Base
+  title="Les trouvailles de Paul"
+  description="Chaque samedi, Paul partage ses trouvailles dans les épiceries de Terrebonne et des recettes pour deux."
+  current="accueil"
+>
+  <PaulHero />
+
+  {
+    billetSemaine ? (
+      <section class="section">
+        <p class="section-kicker">Billet de la semaine</p>
+        <p class="muted">{formaterDateLongue(billetSemaine.date)}</p>
+        <BilletView billet={billetSemaine} titreComme="h2" />
+        <p>
+          <a href={`/billets/${billetSemaine.slug}`}>Lire ce billet sur sa page</a>
+        </p>
+      </section>
+    ) : (
+      <section class="section empty-state">
+        <p class="section-kicker">Billet de la semaine</p>
+        <h2>Premier billet samedi</h2>
+        <p>
+          Paul publie chaque samedi à 8 h, heure de l'Est. Le premier vrai billet n'est pas encore en
+          ligne. Revenez pour ses trouvailles chez IGA, Maxi, Super C et Metro, puis ses recettes pour
+          deux.
+        </p>
+        <p class="disclaimer">Prix tirés des circulaires ; vérifiez en magasin.</p>
+        {
+          montrerExemple && (
+            <p>
+              <a href={`/exemple/${exemples[0].slug}`}>Voir un billet d'exemple, non publié</a>
+            </p>
+          )
+        }
+      </section>
+    )
+  }
+</Base>

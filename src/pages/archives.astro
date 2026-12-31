@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import { chargerBilletsPublies, indexRecherche } from '../lib/billets';
+import { formaterDateLongue } from '../lib/format';
+import { EPICERIES } from '../lib/types';
+
+const billets = await chargerBilletsPublies();
+const index = billets.map(indexRecherche);
+---
+
+<Base
+  title="Archives"
+  description="Tous les billets de Paul, avec une recherche par ingrédient ou par épicerie."
+  current="archives"
+>
+  <p class="section-kicker">Tous les samedis</p>
+  <h1 class="page-title">Archives des billets</h1>
+  <p class="lede">Cherchez un ingrédient ou une épicerie. La recherche se fait ici, dans votre navigateur.</p>
+
+  <section class="section search-panel">
+    <label for="recherche">Ingrédient ou épicerie</label>
+    <input
+      id="recherche"
+      type="search"
+      name="recherche"
+      placeholder="Ex. : poulet, lentilles, Metro"
+      autocomplete="off"
+    />
+    <div class="filters" role="group" aria-label="Filtrer par épicerie">
+      {
+        EPICERIES.map((epicerie) => (
+          <button type="button" data-epicerie={epicerie} aria-pressed="false">
+            {epicerie}
+          </button>
+        ))
+      }
+    </div>
+    <p id="resultat-compte" class="muted" aria-live="polite"></p>
+  </section>
+
+  {
+    billets.length === 0 ? (
+      <section class="section empty-state">
+        <h2>Pas encore de billet publié</h2>
+        <p>Les archives se rempliront dès le premier samedi de Paul.</p>
+      </section>
+    ) : (
+      <section class="section archive-list" id="liste-archives">
+        {billets.map((billet) => (
+          <a
+            class="card archive-card"
+            href={`/billets/${billet.slug}`}
+            data-archive-card
+            data-slug={billet.slug}
+          >
+            <p class="section-kicker">{formaterDateLongue(billet.date)}</p>
+            <h2>{billet.titre}</h2>
+            <p>{billet.intro}</p>
+            <ul class="chips">
+              {[...new Set(billet.speciaux.map((special) => special.epicerie))].map((epicerie) => (
+                <li class="chip">{epicerie}</li>
+              ))}
+            </ul>
+          </a>
+        ))}
+      </section>
+    )
+  }
+
+  <p id="aucun-resultat" class="section empty-state" hidden>Aucun billet ne correspond à cette recherche.</p>
+
+  <script type="application/json" id="index-archives" set:html={JSON.stringify(index)} />
+</Base>
+
+<script>
+  import { normaliserRecherche } from '../lib/format';
+
+  type Entree = {
+    slug: string;
+    titre: string;
+    intro: string;
+    epiceries: string[];
+    ingredients: string[];
+    recettes: string[];
+  };
+
+  const champ = document.querySelector<HTMLInputElement>('#recherche');
+  const cartes = [...document.querySelectorAll<HTMLElement>('[data-archive-card]')];
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-epicerie]')];
+  const compte = document.querySelector('#resultat-compte');
+  const aucun = document.querySelector<HTMLElement>('#aucun-resultat');
+  const indexEl = document.querySelector('#index-archives');
+  const index = JSON.parse(indexEl?.textContent || '[]') as Entree[];
+  const parSlug = new Map(index.map((entree) => [entree.slug, entree]));
+
+  let epicerieActive = '';
+
+  function correspond(entree: Entree, requete: string): boolean {
+    if (epicerieActive && !entree.epiceries.includes(epicerieActive)) return false;
+    if (!requete) return true;
+    const foin = normaliserRecherche(
+      [entree.titre, entree.intro, ...entree.epiceries, ...entree.ingredients, ...entree.recettes].join(' '),
+    );
+    return foin.includes(requete);
+  }
+
+  function appliquer() {
+    const requete = normaliserRecherche(champ?.value || '');
+    let visibles = 0;
+    for (const carte of cartes) {
+      const entree = parSlug.get(carte.dataset.slug || '');
+      const ok = entree ? correspond(entree, requete) : false;
+      carte.hidden = !ok;
+      if (ok) visibles += 1;
+    }
+    if (compte) {
+      compte.textContent =
+        cartes.length === 0
+          ? ''
+          : `${visibles} billet${visibles === 1 ? '' : 's'} affiché${visibles === 1 ? '' : 's'}`;
+    }
+    if (aucun) aucun.hidden = cartes.length === 0 || visibles > 0;
+  }
+
+  champ?.addEventListener('input', appliquer);
+  for (const bouton of boutons) {
+    bouton.addEventListener('click', () => {
+      const valeur = bouton.dataset.epicerie || '';
+      epicerieActive = epicerieActive === valeur ? '' : valeur;
+      for (const autre of boutons) {
+        autre.setAttribute('aria-pressed', String(autre.dataset.epicerie === epicerieActive));
+      }
+      appliquer();
+    });
+  }
+
+  appliquer();
+</script>
