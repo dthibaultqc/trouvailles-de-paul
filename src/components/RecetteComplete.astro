@@ -1,0 +1,106 @@
+---
+import Estimations from './Estimations.astro';
+import { texteResumeSpecial } from '../lib/economies.mjs';
+import { libelleType } from '../lib/normaliser.mjs';
+import { LEGENDE_PHOTO, resoudrePhoto, urlPhoto } from '../lib/photo.mjs';
+
+const { recette } = Astro.props;
+const resume = texteResumeSpecial(recette);
+const photoFichier = await resoudrePhoto(recette.photo);
+const photoUrl = photoFichier ? urlPhoto(recette.photo) : null;
+
+function ligneIngredient(ingredient) {
+  const quantite = ingredient.quantite || '';
+  const nom = ingredient.nom || '';
+  if (/^au goût$/i.test(quantite)) return `${nom}, au goût`;
+  if (/^\d+$/.test(quantite)) return `${quantite} ${nom}`;
+  if (/(\d|tasse|c\.|pincée)/i.test(quantite)) return `${quantite} de ${nom}`;
+  return `${quantite} ${nom}`.trim();
+}
+---
+<article class="recette-complete" data-recette={recette.slug}>
+  <figure class="photo-plat">
+    {photoUrl ? (
+      <img src={photoUrl} alt={`Suggestion de présentation : ${recette.titre}`} width="1200" height="900" />
+    ) : (
+      <div class="photo-repli" role="img" aria-label="Visuel de repli, photo à venir">
+        <span>Les trouvailles de Paul</span>
+      </div>
+    )}
+    <figcaption>{LEGENDE_PHOTO}</figcaption>
+  </figure>
+  <div class="recipe-badges">
+    <span class="badge-paul">Recette de Paul</span>
+    {recette.exemple && <span class="badge-exemple">EXEMPLE</span>}
+    <span class="badge-servings">Pour 2</span>
+    <span class="badge-time">{recette.temps} min · {libelleType(recette.type)}</span>
+  </div>
+  <p class="recette-phrase">{recette.phrase}</p>
+  {resume && <p><strong>{resume}</strong></p>}
+  <Estimations recette={recette} />
+
+  {recette.ingredients_en_special?.length > 0 && (
+    <section class="speciaux-recette" aria-label="Spéciaux utilisés">
+      <h2>Spéciaux utilisés</h2>
+      <ul>
+        {recette.ingredients_en_special.map((item) => (
+          <li>
+            <span class="store-tag">{item.magasin}</span>
+            <span>{item.item} — {item.prix}</span>
+            {item.prix_regulier && <span class="price-regular">rég. {item.prix_regulier}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <h2>Ingrédients</h2>
+  <p class="meta no-print">Coche ce que tu as déjà sous la main.</p>
+  <ul class="liste-ingredients liste-cochable">
+    {recette.ingredients.map((ingredient, index) => (
+      <li class={ingredient.special ? 'ingredient-special' : undefined}>
+        <label class="ingredient-ligne">
+          <input type="checkbox" data-ingredient={`${recette.slug}-${index}`} />
+          <span>
+            {ligneIngredient(ingredient)}
+            {ingredient.special && (
+              <> — en spécial chez {ingredient.special.magasin || ingredient.special.epicerie}, {ingredient.special.prix}</>
+            )}
+          </span>
+          {(ingredient.special?.magasin || ingredient.special?.epicerie) && (
+            <span class="store-tag">{ingredient.special.magasin || ingredient.special.epicerie}</span>
+          )}
+        </label>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Préparation</h2>
+  <ol class="liste-etapes">
+    {recette.etapes.map((etape) => <li>{etape}</li>)}
+  </ol>
+
+  {recette.reutilisation && (
+    <p><strong>Astuce anti-gaspillage :</strong> {recette.reutilisation}</p>
+  )}
+
+  {recette.url && (
+    <p class="meta">Complément : <a href={recette.url} rel="noopener noreferrer">voir aussi cette source</a></p>
+  )}
+
+  <div class="actions-recette no-print">
+    <button class="btn btn-outline" type="button" id="imprimer-recette">Imprimer</button>
+    <a class="btn btn-primary" href={`/pdf/${recette.date_billet}/${recette.slug}.pdf`}>Télécharger en PDF</a>
+  </div>
+</article>
+
+<script>
+  const cle = (input) => `paul-ingredient-${input.dataset.ingredient}`;
+  document.querySelectorAll('.liste-cochable input[type="checkbox"]').forEach((input) => {
+    input.checked = localStorage.getItem(cle(input)) === '1';
+    input.addEventListener('change', () => {
+      localStorage.setItem(cle(input), input.checked ? '1' : '0');
+    });
+  });
+  document.querySelector('#imprimer-recette')?.addEventListener('click', () => window.print());
+</script>

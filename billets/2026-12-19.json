@@ -1,0 +1,35 @@
+{
+  "semaine": "2026-12-19",
+  "exemple": true,
+  "titre": "EXEMPLE — Avant les Fêtes, sans se compliquer",
+  "intro": "EXEMPLE de billet pour montrer la frise des semaines. Les prix sont fictifs.",
+  "circulaires": {
+    "debut": "2026-12-17",
+    "fin": "2026-12-23"
+  },
+  "trouvailles": [
+    {
+      "id": "ex1219-oignons",
+      "magasin": "Metro",
+      "produit": "Oignons",
+      "prix": "1,99 $",
+      "format": "sac de 3 lb"
+    }
+  ],
+  "recettes": [
+    {
+      "id": "ex1219-oignons",
+      "titre": "EXEMPLE — Tarte fine aux oignons",
+      "phrase": "Les oignons fondent doucement, et ça sent bon dans la cuisine.",
+      "type": "fin-de-semaine",
+      "temps": 50,
+      "ingredients_en_special": [
+        {
+          "item": "oignons",
+          "magasin": "Metro",
+          "prix": "1,99 $"
+        }
+      ]
+    }
+  ]
+}

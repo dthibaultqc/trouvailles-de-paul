@@ -1,0 +1,22 @@
+{
+  "name": "trouvailles-de-paul",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Les trouvailles de Paul — blogue de cuisine hebdomadaire",
+  "scripts": {
+    "dev": "node scripts/validate-billets.mjs && node scripts/copier-assets.mjs && astro dev",
+    "validate": "node scripts/validate-billets.mjs",
+    "valider": "node scripts/valider-fichier.mjs",
+    "test": "node --test scripts/validate-billets.test.mjs",
+    "build": "node scripts/validate-billets.mjs && node scripts/copier-assets.mjs && astro build && node scripts/copier-assets.mjs && node scripts/generate-pdfs.mjs",
+    "preview": "astro preview",
+    "build:production": "PUBLICATION=production node scripts/validate-billets.mjs && node scripts/copier-assets.mjs && PUBLICATION=production astro build && node scripts/copier-assets.mjs && PUBLICATION=production node scripts/generate-pdfs.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^6.0.3",
+    "@fontsource/plus-jakarta-sans": "^6.0.2",
+    "astro": "^7.5.5",
+    "pdfkit": "^0.21.0"
+  }
+}

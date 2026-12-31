@@ -1,0 +1,40 @@
+---
+import { coupsDeCoeur, meilleursRabaisParEpicerie, totalEconomiesCirculaire } from '../lib/economies.mjs';
+import { formatArgent } from '../lib/argent.mjs';
+
+const { billet } = Astro.props;
+const total = totalEconomiesCirculaire(billet.trouvailles);
+const rabais = meilleursRabaisParEpicerie(billet.trouvailles);
+const phares = coupsDeCoeur(billet);
+---
+<div class="container">
+  {total ? (
+    <section class="economies-box" id="economies">
+      <h2>Les économies de la semaine</h2>
+      <ul>
+        {rabais.map((item) => (
+          <li>
+            <strong>{item.trouvaille.epicerie}</strong> : {item.trouvaille.produit}
+            {' '}— {item.trouvaille.prix}
+            {item.trouvaille.prix_regulier && <> au lieu de {item.trouvaille.prix_regulier}</>}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Somme des écarts relevés dans le fichier, pour les articles qui ont un prix régulier :
+        {' '}<strong>{formatArgent(total.montant)}</strong>
+        {' '}<span class="badge-estimation">{total.etiquette}</span>
+      </p>
+    </section>
+  ) : (
+    <section class="economies-box" id="economies">
+      <h2>Mes trouvailles phares</h2>
+      <p>Aucun prix régulier n'était indiqué : je n'affiche pas de montant d'économie.</p>
+      <ul>
+        {phares.map((item) => (
+          <li><strong>{item.epicerie}</strong> : {item.produit} — {item.prix}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>

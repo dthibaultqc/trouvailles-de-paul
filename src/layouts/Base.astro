@@ -1,0 +1,95 @@
+---
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-700.css';
+import '@fontsource/fraunces/latin-800.css';
+import '@fontsource/fraunces/latin-500-italic.css';
+import '@fontsource/fraunces/latin-600-italic.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '@fontsource/plus-jakarta-sans/latin-700.css';
+import '@fontsource/plus-jakarta-sans/latin-800.css';
+import '../styles/global.css';
+import { NOM_BLOGUE, SLOGAN, MENTION_PRIX } from '../lib/constants.mjs';
+import { lireBilletsPublies } from '../lib/billets.mjs';
+import FriseSemaines from '../components/FriseSemaines.astro';
+
+interface Props {
+  titre: string;
+  description?: string;
+  actif?: 'accueil' | 'billet' | 'archives' | 'apropos';
+  semaineActive?: string | null;
+  montrerFrise?: boolean;
+}
+
+const {
+  titre,
+  description = `${NOM_BLOGUE} — ${SLOGAN}`,
+  actif = 'accueil',
+  semaineActive = null,
+  montrerFrise = false,
+} = Astro.props;
+const pageTitre = titre === NOM_BLOGUE ? titre : `${titre} · ${NOM_BLOGUE}`;
+const billets = await lireBilletsPublies();
+const dernier = billets[0] ?? null;
+const friseActive = semaineActive ?? dernier?.date ?? null;
+---
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <title>{pageTitre}</title>
+    <link rel="icon" href="/avatar-paul.png" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <a class="brand" href="/">
+            <img class="brand-avatar" src="/avatar-paul.png" alt="Portrait de Paul, cuisinier" width="40" height="40" />
+            <span class="brand-text">
+              <span class="brand-title">{NOM_BLOGUE}</span>
+              <span class="brand-sub">{SLOGAN}</span>
+            </span>
+          </a>
+        </div>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a class:list={['nav-link', { active: actif === 'accueil' }]} href="/">Accueil</a>
+          {dernier && (
+            <a class:list={['nav-link', { active: actif === 'billet' }]} href={`/billets/${dernier.date}`}>Dernier billet</a>
+          )}
+          <a class:list={['nav-link', { active: actif === 'archives' }]} href="/archives">Archives</a>
+          <a class:list={['nav-link', { active: actif === 'apropos' }]} href="/a-propos">À propos</a>
+        </nav>
+      </div>
+    </header>
+    {(montrerFrise || actif === 'archives' || actif === 'accueil') && billets.length > 0 && (
+      <FriseSemaines billets={billets} semaineActive={friseActive} />
+    )}
+    <main id="contenu">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">{NOM_BLOGUE}</div>
+            <p style="margin:6px 0 0; max-width:48ch;">{SLOGAN}. Un billet chaque samedi à 8 h, heure de l'Est.</p>
+          </div>
+          <div class="footer-links">
+            <a href="/">Accueil</a>
+            <a href="/archives">Archives</a>
+            <a href="/a-propos">À propos de Paul</a>
+          </div>
+        </div>
+        <div class="footer-disclaimer">
+          {MENTION_PRIX}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

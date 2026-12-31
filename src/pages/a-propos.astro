@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { EPICERIES, PRESENTATION_COURTE, SLOGAN } from '../lib/constants.mjs';
+---
+<Base titre="À propos de Paul" description="Qui est Paul, le cuisinier des Trouvailles." actif="apropos">
+  <section class="section-tight">
+    <div class="container">
+      <div class="hero-grid">
+        <article class="apropos-carte">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Le cuisinier du samedi</span>
+          <h1 style="margin-top:8px;">À propos de Paul</h1>
+          <p class="hero-excerpt">{PRESENTATION_COURTE}</p>
+          <p>Chaque samedi à 8 h, heure de l'Est, je publie un billet. J'y parle des spéciaux que j'ai retenus chez IGA, Maxi, Super C et Metro, à Terrebonne, puis je propose des recettes pour deux : des soirs de semaine, des fins de semaine et quelques occasions.</p>
+          <p>Les soirs de semaine, je vise 30 minutes ou moins. La fin de semaine, je prends un peu plus de temps, sans transformer la cuisine en corvée.</p>
+          <p>Le but est double : partager de belles recettes, et faire économiser. Quand la circulaire indique un prix régulier, je le note. Sinon, je n'invente rien. Les économies ne s'affichent que si la circulaire donne un prix régulier, et toujours comme une estimation.</p>
+          <p>Tout se lit ici, en ligne. Le PDF sert seulement si vous voulez une copie à emporter.</p>
+        </article>
+        <aside class="paul-card" aria-label="Présentation de Paul">
+          <div class="paul-top">
+            <img class="paul-avatar-lg" src="/avatar-paul.png" alt="Avatar de Paul, cuisinier" width="96" height="96" />
+            <div>
+              <div class="paul-greeting">Allô, moi c'est Paul&nbsp;!</div>
+              <div class="paul-role">{SLOGAN}</div>
+            </div>
+          </div>
+          <div class="paul-stores">
+            <div class="paul-stores-label">Épiceries suivies à Terrebonne</div>
+            <div class="store-tag-row">
+              {EPICERIES.map((nom) => <span class="store-tag-dark">{nom}</span>)}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

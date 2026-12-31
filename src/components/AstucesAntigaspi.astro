@@ -1,0 +1,20 @@
+---
+import { astucesAntigaspi } from '../lib/economies.mjs';
+
+const { billet } = Astro.props;
+const astuces = astucesAntigaspi(billet);
+---
+{astuces.length > 0 && (
+  <div class="container">
+    <section class="liste-box" id="antigaspi">
+      <h2>Astuces anti-gaspillage</h2>
+      <ul>
+        {astuces.map((astuce) => (
+          <li>
+            <strong>{astuce.titre}.</strong> {astuce.texte}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+)}

@@ -1,0 +1,37 @@
+---
+import { panierDeLaSemaine, totalEconomiesCirculaire } from '../lib/economies.mjs';
+import { formatArgent } from '../lib/argent.mjs';
+
+const { billet } = Astro.props;
+const panier = panierDeLaSemaine(billet);
+const total = totalEconomiesCirculaire(billet.trouvailles);
+---
+{panier.length > 0 && (
+  <div class="container">
+    <div class="panier-box" aria-labelledby="panier-titre">
+      <div class="panier-head">
+        <div>
+          <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:#E7C98E;">De la circulaire à l'assiette</span>
+          <h2 id="panier-titre" style="margin-top:4px;">Mon panier de la semaine</h2>
+          <p>Comment j'assemble les spéciaux pour bâtir les recettes pour deux.</p>
+        </div>
+        {total && (
+          <div class="panier-savings">
+            <span class="panier-savings-num">{formatArgent(total.montant)}</span>
+            <span class="panier-savings-label">économie estimée · {total.etiquette}</span>
+          </div>
+        )}
+      </div>
+      <div class="panier-grid">
+        {panier.map((item) => (
+          <div class="panier-item">
+            <span class="panier-special">
+              {item.speciaux.map((s) => `${s.epicerie} · ${s.nom} (${s.prix})`).join(' + ')}
+            </span>
+            <span class="panier-arrow">→ {item.recette.titre} ({item.recette.temps} min)</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}

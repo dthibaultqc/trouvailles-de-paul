@@ -1,0 +1,35 @@
+{
+  "semaine": "2026-12-12",
+  "exemple": true,
+  "titre": "EXEMPLE — Des plaques et un mijoté",
+  "intro": "EXEMPLE de billet pour montrer la frise des semaines. Les prix sont fictifs.",
+  "circulaires": {
+    "debut": "2026-12-10",
+    "fin": "2026-12-16"
+  },
+  "trouvailles": [
+    {
+      "id": "ex1212-patates",
+      "magasin": "Super C",
+      "produit": "Pommes de terre",
+      "prix": "2,99 $",
+      "format": "sac de 10 lb"
+    }
+  ],
+  "recettes": [
+    {
+      "id": "ex1212-patates",
+      "titre": "EXEMPLE — Pommes de terre rôties",
+      "phrase": "Je les coupe petit pour qu’elles dorent vite.",
+      "type": "semaine",
+      "temps": 30,
+      "ingredients_en_special": [
+        {
+          "item": "pommes de terre",
+          "magasin": "Super C",
+          "prix": "2,99 $"
+        }
+      ]
+    }
+  ]
+}

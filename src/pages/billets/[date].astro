@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import Trouvailles from '../../components/Trouvailles.astro';
+import PanierSemaine from '../../components/PanierSemaine.astro';
+import EconomiesSemaine from '../../components/EconomiesSemaine.astro';
+import ListeEpicerie from '../../components/ListeEpicerie.astro';
+import AstucesAntigaspi from '../../components/AstucesAntigaspi.astro';
+import CarteRecette from '../../components/CarteRecette.astro';
+import { lireBilletsPublies, formaterDateLongue } from '../../lib/billets.mjs';
+import { libelleValidite } from '../../lib/normaliser.mjs';
+
+export async function getStaticPaths() {
+  const billets = await lireBilletsPublies();
+  const courant = billets[0] ?? null;
+  return billets.map((billet) => ({ params: { date: billet.date }, props: { billet, courant } }));
+}
+
+const { billet, courant } = Astro.props;
+const ancien = Boolean(courant && billet.date !== courant.date);
+const validite = libelleValidite(billet);
+const semaine = billet.recettes.filter((recette) => recette.type === 'semaine');
+const fin = billet.recettes.filter((recette) => recette.type === 'fin-de-semaine');
+const occasions = billet.recettes.filter((recette) => recette.type === 'occasion');
+---
+<Base titre={billet.titre} description={billet.intro} actif="billet" montrerFrise={true} semaineActive={billet.date}>
+  <article>
+    <div class="container">
+      <div class="container-narrow article-header">
+        {billet.exemple && <p class="exemple-bandeau">EXEMPLE — billet de démonstration, exclu de la production. Les prix sont fictifs.</p>}
+        {ancien && (
+          <p class="bandeau-ancien">
+            Billet de la semaine du {formaterDateLongue(billet.date)}, les spéciaux ne sont plus en vigueur.
+            {' '}<a href={`/billets/${courant.date}`}>Voir la semaine en cours</a>
+          </p>
+        )}
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <a href="/archives">Archives</a>
+          <span aria-hidden="true">/</span>
+          <span>{formaterDateLongue(billet.date)}</span>
+        </nav>
+        <div class="hero-meta" style="margin-bottom:14px;">
+          <span class="pill-date">{formaterDateLongue(billet.date)} · 8 h</span>
+          <span class="pill-edition">Terrebonne</span>
+        </div>
+        <h1>{billet.titre}</h1>
+        {validite && <p class="mention">{validite}</p>}
+        <div class="author-byline">
+          <img src="/avatar-paul.png" alt="Avatar de Paul" width="54" height="54" />
+          <div>
+            <div class="author-name">Par Paul</div>
+            <div class="author-sub">IGA, Maxi, Super C et Metro · Terrebonne</div>
+          </div>
+        </div>
+        <nav class="sommaire" aria-label="Sommaire du billet">
+          <a class="chip" href="#trouvailles">Trouvailles</a>
+          <a class="chip" href="#recettes-semaine">Recettes de semaine</a>
+          <a class="chip" href="#fin-de-semaine">Fin de semaine</a>
+          <a class="chip" href="#occasions">Occasions</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="container-narrow article-intro">
+        <p>{billet.intro}</p>
+        <p>
+          <a class="btn btn-discret" href={`/pdf/billets/${billet.date}.pdf`}>Télécharger le billet complet (PDF)</a>
+        </p>
+      </div>
+    </div>
+
+    <PanierSemaine billet={billet} />
+    <Trouvailles billet={billet} />
+    <EconomiesSemaine billet={billet} />
+    <ListeEpicerie billet={billet} />
+    <AstucesAntigaspi billet={billet} />
+
+    <section class="section" id="recettes-semaine">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Soirs de semaine</span>
+            <h2 style="margin-top:6px;">Recettes de semaine</h2>
+            <p>La plupart sont mes recettes originales, écrites au complet pour deux. Un lien externe sert seulement de complément.</p>
+          </div>
+        </div>
+        <div class="recipes-grid">
+          {semaine.map((recette) => <CarteRecette recette={recette} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fin-de-semaine">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Fin de semaine</h2>
+          </div>
+        </div>
+        <div class="recipes-grid">
+          {fin.map((recette) => <CarteRecette recette={recette} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="occasions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Occasions</h2>
+          </div>
+        </div>
+        <div class="recipes-grid">
+          {occasions.map((recette) => <CarteRecette recette={recette} />)}
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="container-narrow">
+        <aside class="paul-signoff" aria-label="Mot de la fin de Paul">
+          <img src="/avatar-paul.png" alt="Avatar de Paul" width="80" height="80" />
+          <div>
+            <p>Voilà pour ma tournée des circulaires. On se retrouve samedi prochain à 8 h avec de nouvelles trouvailles.</p>
+            <div class="paul-signature">Bon appétit, — Paul</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>
