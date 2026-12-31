@@ -4,9 +4,9 @@ Blogue de cuisine public et hebdomadaire, en français québécois. Paul, cuisin
 
 Le site HTML est la version principale. Tout se consulte en ligne : billet, trouvailles, économies, recettes complètes et liste d'épicerie. Le PDF est seulement une option de téléchargement.
 
-Slogan : **De belles recettes, de vrais rabais**.
+Slogan : **De belles recettes, des vrais rabais**.
 
-Mention obligatoire : **Prix tirés des circulaires ; vérifiez en magasin.**
+Mention obligatoire : **Prix relevés dans les circulaires, à vérifier en magasin. Site non affilié aux épiceries.**
 
 ## Démarrer
 
@@ -113,8 +113,9 @@ Les prix de cet exemple de schéma illustrent le format. Un vrai billet doit rep
 - un spécial n'a pas d'épicerie ou de prix ;
 - un `ingredients_en_special` ne pointe pas vers IGA, Maxi, Super C ou Metro, ou n'a pas de prix ;
 - une recette avec `url` externe contient des étapes ou des ingrédients complets ;
+- une recette tierce n'a pas d'`url` externe ;
 - une recette complète n'a pas `original: true` ;
-- une recette `original: true` n'a pas `ingredients` et `etapes` ;
+- une recette `original: true` n'a pas `ingredients`, `etapes`, ou un fichier `photo` présent et d'environ 400 Ko ou moins ;
 - le texte contient une information personnelle : « David », « Thibault », « Caroline », « Favreau », une adresse courriel ou un numéro de téléphone.
 
 Le badge « Meilleur deal » n'apparaît que si le même produit a un prix comparable dans au moins deux épiceries : on retient le plus bas prix au kg ou à l'unité. Sinon, pas de badge.

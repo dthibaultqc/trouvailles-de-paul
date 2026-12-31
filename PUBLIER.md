@@ -59,7 +59,9 @@ Règles importantes :
 
 - La plupart des recettes de la semaine sont tes originales : `original: true`, ingrédients pour 2, étapes, temps.
 - Un lien externe sert seulement de complément. Une recette avec une `url` externe ne doit contenir ni `etapes` ni liste complète d'`ingredients`. On ne recopie jamais le texte d'une source tierce.
+- Une recette qui n'est pas originale doit avoir une `url` externe. Elle reste une carte-lien.
 - Une recette complète doit avoir `original: true`, `ingredients` et `etapes`.
+- Le fichier photo d'une recette originale doit exister dans la même pull request, en 4:3, environ 400 Ko maximum.
 - Le prix spécial doit être plus bas que le prix régulier, avec la même unité.
 - Aucune information personnelle : pas de nom réel, pas de courriel, pas de téléphone.
 - N'inclus pas `"exemple": true` dans un vrai billet. Les exemples ne se publient pas tout seuls.
@@ -188,7 +190,7 @@ Une recette originale a aussi sa page et son PDF :
 
 `https://trouvailles-de-paul.vercel.app/pdf/AAAA-MM-JJ/IDENTIFIANT.pdf`
 
-Les recettes en lien seulement n'ont pas de PDF de recette complète. Sous chaque photo, le site et le PDF affichent « Suggestion de présentation ». Si la photo manque au build, un visuel de repli s'affiche, mais la validation de publication exige quand même le champ `photo`.
+Les recettes en lien seulement n'ont pas de PDF de recette complète. Sous chaque photo, le site et le PDF affichent « Suggestion de présentation ». La validation refuse une recette originale si le fichier photo manque ou dépasse environ 400 Ko.
 
 ## Si la validation échoue
 
@@ -204,5 +206,7 @@ Erreurs fréquentes :
 - les circulaires ne vont pas du jeudi au mercredi ;
 - un prix régulier est plus bas que le prix spécial, ou l'unité change ;
 - une recette liée à une source contient des étapes ;
+- une recette tierce n'a pas d'url externe ;
 - une recette complète n'a pas `original: true` ;
+- la photo d'une recette originale est absente ou trop lourde ;
 - le texte contient un nom, un courriel ou un téléphone.

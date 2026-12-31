@@ -1,4 +1,4 @@
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -38,13 +38,20 @@ function billetValide(surcharge = {}) {
   };
 }
 
-async function avecDossier(contenu, nom = '2026-12-26.json') {
-  const dossier = await mkdtemp(path.join(tmpdir(), 'billets-'));
+async function avecDossier(contenu, nom = '2026-12-26.json', photos = []) {
+  const racine = await mkdtemp(path.join(tmpdir(), 'billets-'));
+  const dossier = path.join(racine, 'billets');
+  await mkdir(dossier);
   await writeFile(path.join(dossier, nom), JSON.stringify(contenu, null, 2));
+  for (const photo of photos) {
+    const cible = path.join(racine, photo);
+    await mkdir(path.dirname(cible), { recursive: true });
+    await writeFile(cible, Buffer.from('photo-exemple'));
+  }
   try {
     return await validerDossier(dossier);
   } finally {
-    await rm(dossier, { recursive: true, force: true });
+    await rm(racine, { recursive: true, force: true });
   }
 }
 
@@ -103,8 +110,28 @@ test('accepte une recette originale complète sans url externe', async () => {
   billet.recettes[0].photo = 'assets/billets/2026-12-26/porc-exemple.jpg';
   billet.recettes[0].ingredients = [{ quantite: '450 g', nom: 'filet de porc' }];
   billet.recettes[0].etapes = ['Je fais cuire le porc.'];
-  const resultat = await avecDossier(billet);
+  const resultat = await avecDossier(billet, '2026-12-26.json', [billet.recettes[0].photo]);
   assert.equal(resultat.ok, true, resultat.erreurs.join('\n'));
+});
+
+test('échoue si une recette tierce n\'a pas d\'url externe', async () => {
+  const billet = billetValide();
+  delete billet.recettes[0].url;
+  const resultat = await avecDossier(billet);
+  assert.equal(resultat.ok, false);
+  assert.match(resultat.erreurs.join('\n'), /url externe/);
+});
+
+test('échoue si le fichier photo d\'une recette originale est absent', async () => {
+  const billet = billetValide();
+  delete billet.recettes[0].url;
+  billet.recettes[0].original = true;
+  billet.recettes[0].photo = 'assets/billets/2026-12-26/porc-exemple.jpg';
+  billet.recettes[0].ingredients = [{ quantite: '450 g', nom: 'filet de porc' }];
+  billet.recettes[0].etapes = ['Je fais cuire le porc.'];
+  const resultat = await avecDossier(billet);
+  assert.equal(resultat.ok, false);
+  assert.match(resultat.erreurs.join('\n'), /introuvable/);
 });
 
 test('échoue si une recette originale n\'a pas de photo', async () => {

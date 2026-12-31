@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EPICERIES, TYPES_RECETTE } from '../src/lib/constants.mjs';
 import { urlExterne } from '../src/lib/normaliser.mjs';
 import { lirePrix } from '../src/lib/prix.mjs';
 import { photoValide } from '../src/lib/photo.mjs';
+
+const TAILLE_PHOTO_MAX = 400 * 1024;
 
 const DOSSIER = path.join(process.cwd(), 'billets');
 const NOM_FICHIER = /^\d{4}-\d{2}-\d{2}\.json$/;
@@ -34,6 +36,24 @@ function texteContientInfosPerso(texte) {
 
 function prixPresent(valeur) {
   return typeof valeur === 'string' && valeur.trim().length > 0;
+}
+
+async function fichierPhoto(photo, dossierBillets) {
+  const relatif = String(photo || '').replace(/^\/+/, '');
+  const candidats = [
+    path.join(process.cwd(), relatif),
+    path.join(process.cwd(), 'public', relatif),
+    path.join(path.dirname(dossierBillets), relatif),
+  ];
+  for (const candidat of candidats) {
+    try {
+      const info = await stat(candidat);
+      if (info.isFile()) return { chemin: candidat, taille: info.size };
+    } catch {
+      // On essaie le prochain emplacement.
+    }
+  }
+  return null;
 }
 
 function magasinDe(item) {
@@ -180,7 +200,7 @@ export async function validerDossier(dossier = DOSSIER) {
     if (!Array.isArray(billet.recettes) || billet.recettes.length === 0) {
       erreurs.push(erreur(nom, 'le billet doit contenir des recettes'));
     } else {
-      billet.recettes.forEach((recette, index) => {
+      for (const [index, recette] of billet.recettes.entries()) {
         const ctx = `recette ${index + 1}${recette?.titre ? ` (${recette.titre})` : ''}`;
         const id = recette?.id || recette?.slug;
         if (!id) erreurs.push(erreur(nom, `${ctx} : id manquant`));
@@ -219,6 +239,11 @@ export async function validerDossier(dossier = DOSSIER) {
         if (recette?.original === true && !complete) {
           erreurs.push(erreur(nom, `${ctx} : une recette originale doit avoir ingredients et etapes`));
         }
+        if (recette?.original !== true && !urlExterne(recette?.url)) {
+          erreurs.push(
+            erreur(nom, `${ctx} : une recette tierce doit seulement pointer vers une url externe, sans texte recopié`),
+          );
+        }
         if (recette?.original === true && !photoValide(recette?.photo, dateAttendue, id)) {
           erreurs.push(
             erreur(
@@ -226,6 +251,13 @@ export async function validerDossier(dossier = DOSSIER) {
               `${ctx} : une recette originale doit avoir photo = assets/billets/${dateAttendue}/${id}.jpg ou .webp`,
             ),
           );
+        } else if (recette?.original === true) {
+          const fichier = await fichierPhoto(recette.photo, dossier);
+          if (!fichier) {
+            erreurs.push(erreur(nom, `${ctx} : le fichier photo ${recette.photo} est introuvable`));
+          } else if (fichier.taille > TAILLE_PHOTO_MAX) {
+            erreurs.push(erreur(nom, `${ctx} : la photo doit peser environ 400 Ko ou moins`));
+          }
         }
         if (recette?.original !== true && recette?.photo) {
           erreurs.push(erreur(nom, `${ctx} : seules les recettes originales ont une photo de plat`));
@@ -260,7 +292,7 @@ export async function validerDossier(dossier = DOSSIER) {
             validerPrixCoherent(item?.prix, item?.prix_regulier, nom, sctx, erreurs);
           });
         }
-      });
+      }
     }
   }
 

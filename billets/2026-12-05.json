@@ -23,6 +23,7 @@
       "phrase": "Une soupe douce pour un soir froid.",
       "type": "semaine",
       "temps": 30,
+      "url": "https://www.ricardocuisine.com/",
       "ingredients_en_special": [
         {
           "item": "carottes",

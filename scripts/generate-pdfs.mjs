@@ -203,12 +203,21 @@ function piedRecette(doc) {
   const y = doc.y;
   const bas = doc.page.margins.bottom;
   doc.page.margins.bottom = 0;
-  doc.rect(0, doc.page.height - 46, doc.page.width, 46).fill('#FFFFFF');
+  doc.rect(0, doc.page.height - 52, doc.page.width, 52).fill('#FFFFFF');
+  doc
+    .font('Sans')
+    .fontSize(7.5)
+    .fillColor(COULEURS.doux)
+    .text(MENTION_PRIX, 48, doc.page.height - 40, {
+      width: doc.page.width - 96,
+      align: 'center',
+      lineBreak: false,
+    });
   doc
     .font('Sans')
     .fontSize(8)
     .fillColor(COULEURS.doux)
-    .text(`${NOM_BLOGUE}  ·  ${URL_SITE}`, 48, doc.page.height - 28, {
+    .text(`${NOM_BLOGUE}  ·  ${URL_SITE}`, 48, doc.page.height - 26, {
       width: doc.page.width - 96,
       align: 'center',
       lineBreak: false,
@@ -254,7 +263,7 @@ async function pdfRecette(recette, billet) {
   doc.moveDown(0.3);
 
   doc.font('Serif-Bold').fontSize(16).fillColor(COULEURS.encre).text(recette.titre);
-  paragraphe(doc, `${recette.temps} min  ·  Pour 2`, { taille: 10, couleur: COULEURS.doux });
+  paragraphe(doc, `Recette de Paul  ·  ${recette.temps} min  ·  Pour 2`, { taille: 10, couleur: COULEURS.doux });
   doc.moveDown(0.2);
   paragraphe(doc, `Note de Paul : ${recette.phrase}`, { italique: true, taille: 10 });
 
