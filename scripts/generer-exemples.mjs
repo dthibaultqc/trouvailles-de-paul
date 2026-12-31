@@ -19,7 +19,7 @@ const principal = billet({
   fin: '2026-12-30',
   titre: 'EXEMPLE — Mes trouvailles pour une semaine simple',
   intro:
-    "Bon samedi ! Ceci est un billet EXEMPLE, préparé seulement pour montrer la mise en page. Les prix sont fictifs et ne viennent d'aucune circulaire réelle. Dans un vrai billet, je raconterais mes trouvailles chez IGA, Maxi, Super C et Metro, à Terrebonne.",
+    "Bon samedi ! Ceci est un billet EXEMPLE, préparé seulement pour montrer la mise en page. Les prix sont fictifs et ne viennent d'aucune circulaire réelle. Dans un vrai billet, je raconterais mes trouvailles chez IGA, Maxi, Super C et Metro, dans Lanaudière.",
   trouvailles: [
     { id: 'iga-poulet-entier', magasin: 'IGA', produit: 'Poulet entier', prix: '9,99 $', prix_regulier: '13,99 $', format: 'environ 1,5 kg', pourquoi_jaime: "Un poulet, deux soupers, et la carcasse pour un bouillon." },
     { id: 'maxi-poulet-entier', magasin: 'Maxi', produit: 'Poulet entier', prix: '11,49 $', format: 'environ 1,5 kg' },
