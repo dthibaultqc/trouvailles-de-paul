@@ -1,0 +1,22 @@
+name: Rebuild quotidien des archives
+
+on:
+  schedule:
+    # 05:10 UTC : après minuit à Toronto, été comme hiver.
+    - cron: '10 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Redéployer la production
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${VERCEL_DEPLOY_HOOK}" ]]; then
+            echo "Le secret VERCEL_DEPLOY_HOOK est requis pour le rebuild quotidien."
+            exit 1
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK"

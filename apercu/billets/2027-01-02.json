@@ -1,0 +1,630 @@
+{
+  "semaine": "2027-01-02",
+  "exemple": true,
+  "titre": "EXEMPLE — Semaine en cours pour l’aperçu",
+  "intro": "Bon samedi ! Ceci est un billet EXEMPLE, préparé seulement pour montrer la mise en page. Les prix sont fictifs et ne viennent d'aucune circulaire réelle. Dans un vrai billet, je raconterais mes trouvailles chez IGA, Maxi, Super C et Metro, dans Lanaudière.",
+  "circulaires": {
+    "debut": "2026-12-31",
+    "fin": "2027-01-06"
+  },
+  "trouvailles": [
+    {
+      "id": "iga-poulet-entier",
+      "magasin": "IGA",
+      "produit": "Poulet entier",
+      "prix": "9,99 $",
+      "prix_regulier": "13,99 $",
+      "format": "environ 1,5 kg",
+      "pourquoi_jaime": "Un poulet, deux soupers, et la carcasse pour un bouillon."
+    },
+    {
+      "id": "maxi-poulet-entier",
+      "magasin": "Maxi",
+      "produit": "Poulet entier",
+      "prix": "11,49 $",
+      "format": "environ 1,5 kg"
+    },
+    {
+      "id": "superc-porc",
+      "magasin": "Super C",
+      "produit": "Filet de porc",
+      "prix": "2,99 $/lb",
+      "prix_regulier": "5,49 $/lb",
+      "format": "au poids",
+      "pourquoi_jaime": "Je le poêle vite avec du brocoli."
+    },
+    {
+      "id": "maxi-brocoli",
+      "magasin": "Maxi",
+      "produit": "Brocoli",
+      "prix": "1,99 $",
+      "prix_regulier": "3,49 $",
+      "format": "1 couronne"
+    },
+    {
+      "id": "metro-saumon",
+      "magasin": "Metro",
+      "produit": "Pavés de saumon",
+      "prix": "8,99 $",
+      "format": "2 pavés"
+    },
+    {
+      "id": "iga-boeuf",
+      "magasin": "IGA",
+      "produit": "Bœuf à mijoter",
+      "prix": "7,99 $/lb",
+      "prix_regulier": "10,99 $/lb",
+      "format": "au poids",
+      "pourquoi_jaime": "Pour un mijoté de fin de semaine."
+    },
+    {
+      "id": "metro-pommes",
+      "magasin": "Metro",
+      "produit": "Pommes Cortland",
+      "prix": "3,99 $",
+      "prix_regulier": "5,49 $",
+      "format": "sac de 3 lb"
+    },
+    {
+      "id": "maxi-lentilles",
+      "magasin": "Maxi",
+      "produit": "Lentilles vertes",
+      "prix": "2,49 $",
+      "format": "sac de 450 g",
+      "pourquoi_jaime": "Un sac dure plusieurs soupes."
+    },
+    {
+      "id": "superc-dinde",
+      "magasin": "Super C",
+      "produit": "Dinde hachée",
+      "prix": "4,99 $",
+      "format": "450 g"
+    },
+    {
+      "id": "iga-champignons",
+      "magasin": "IGA",
+      "produit": "Champignons",
+      "prix": "2,50 $",
+      "format": "barquette 227 g"
+    }
+  ],
+  "recettes": [
+    {
+      "id": "courant-exemple-filet-porc-brocoli",
+      "titre": "EXEMPLE — Filet de porc poêlé, brocoli et riz",
+      "phrase": "Je fais ce souper quand le filet de porc est en spécial : une poêle, un chaudron de riz, et c'est prêt sans cérémonie.",
+      "type": "semaine",
+      "temps": 25,
+      "original": true,
+      "ingredients_en_special": [
+        {
+          "item": "filet de porc",
+          "magasin": "Super C",
+          "prix": "2,99 $/lb",
+          "prix_regulier": "5,49 $/lb",
+          "pourquoi_jaime": "Le format nourrit deux personnes."
+        },
+        {
+          "item": "brocoli",
+          "magasin": "Maxi",
+          "prix": "1,99 $",
+          "prix_regulier": "3,49 $"
+        }
+      ],
+      "reutilisation": "Le lendemain, je hache le reste de porc et de brocoli dans un riz sauté.",
+      "ingredients": [
+        {
+          "quantite": "450 g",
+          "nom": "filet de porc",
+          "special": {
+            "magasin": "Super C",
+            "prix": "2,99 $/lb",
+            "prix_regulier": "5,49 $/lb"
+          }
+        },
+        {
+          "quantite": "1",
+          "nom": "couronne de brocoli",
+          "special": {
+            "magasin": "Maxi",
+            "prix": "1,99 $",
+            "prix_regulier": "3,49 $"
+          }
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "riz blanc"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1",
+          "nom": "gousse d'ail"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "Je rince le riz et je le cuis dans deux fois son volume d'eau salée.",
+        "Je coupe le filet en médaillons, je sale et je poivre.",
+        "Dans une poêle chaude avec l'huile, je saisis le porc 3 minutes de chaque côté, puis je le laisse reposer.",
+        "Dans la même poêle, je fais revenir l'ail et le brocoli 5 minutes avec un fond d'eau.",
+        "Je sers le riz, le brocoli et le porc tranché."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-filet-porc-brocoli.jpg"
+    },
+    {
+      "id": "courant-exemple-poulet-poivrons",
+      "titre": "EXEMPLE — Poêlée de poulet aux poivrons",
+      "phrase": "Les hauts de cuisse restent juteux même un soir pressé.",
+      "type": "semaine",
+      "temps": 30,
+      "ingredients_en_special": [
+        {
+          "item": "poulet entier",
+          "magasin": "IGA",
+          "prix": "9,99 $",
+          "prix_regulier": "13,99 $"
+        }
+      ],
+      "reutilisation": "Je garde les restes pour un wrap le midi.",
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "1/2",
+          "nom": "poulet entier",
+          "special": {
+            "magasin": "IGA",
+            "prix": "9,99 $",
+            "prix_regulier": "13,99 $"
+          }
+        },
+        {
+          "quantite": "2",
+          "nom": "poivrons"
+        },
+        {
+          "quantite": "1",
+          "nom": "petit oignon"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "Je désosse la moitié du poulet et je coupe la chair en lanières.",
+        "Je fais dorer le poulet 6 minutes dans l’huile.",
+        "J’ajoute l’oignon et les poivrons, puis je poursuis 8 minutes.",
+        "Je sale, je poivre, et je sers."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-poulet-poivrons.jpg"
+    },
+    {
+      "id": "courant-exemple-pates-champignons",
+      "titre": "EXEMPLE — Pâtes aux champignons",
+      "phrase": "Un souper de placard quand les champignons sont à bon prix.",
+      "type": "semaine",
+      "temps": 25,
+      "ingredients_en_special": [
+        {
+          "item": "champignons",
+          "magasin": "IGA",
+          "prix": "2,50 $"
+        }
+      ],
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "180 g",
+          "nom": "pâtes courtes"
+        },
+        {
+          "quantite": "1",
+          "nom": "barquette de champignons",
+          "special": {
+            "magasin": "IGA",
+            "prix": "2,50 $"
+          }
+        },
+        {
+          "quantite": "1",
+          "nom": "gousse d’ail"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "beurre"
+        },
+        {
+          "quantite": "1/3 tasse",
+          "nom": "fromage râpé"
+        }
+      ],
+      "etapes": [
+        "Je cuis les pâtes et je garde un peu d’eau de cuisson.",
+        "Je fais sauter les champignons dans le beurre.",
+        "J’ajoute l’ail, les pâtes, le fromage et un peu d’eau de cuisson."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-pates-champignons.jpg"
+    },
+    {
+      "id": "courant-exemple-soupe-lentilles",
+      "titre": "EXEMPLE — Soupe de lentilles et carottes",
+      "phrase": "Les lentilles n’ont pas besoin de tremper, et le bol tient au corps.",
+      "type": "semaine",
+      "temps": 30,
+      "ingredients_en_special": [
+        {
+          "item": "lentilles vertes",
+          "magasin": "Maxi",
+          "prix": "2,49 $"
+        }
+      ],
+      "reutilisation": "Je congèle une portion pour un soir encore plus pressé.",
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "3/4 tasse",
+          "nom": "lentilles vertes",
+          "special": {
+            "magasin": "Maxi",
+            "prix": "2,49 $"
+          }
+        },
+        {
+          "quantite": "3",
+          "nom": "carottes"
+        },
+        {
+          "quantite": "1",
+          "nom": "oignon"
+        },
+        {
+          "quantite": "3 tasses",
+          "nom": "bouillon ou eau"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        }
+      ],
+      "etapes": [
+        "Je fais revenir l’oignon et les carottes dans l’huile.",
+        "J’ajoute les lentilles rincées et le bouillon.",
+        "Je laisse mijoter 22 minutes, puis je sale."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-soupe-lentilles.jpg"
+    },
+    {
+      "id": "courant-exemple-tacos-dinde",
+      "titre": "EXEMPLE — Tacos de dinde hachée",
+      "phrase": "La dinde prend bien les épices et chacun garnit son assiette.",
+      "type": "semaine",
+      "temps": 25,
+      "ingredients_en_special": [
+        {
+          "item": "dinde hachée",
+          "magasin": "Super C",
+          "prix": "4,99 $"
+        }
+      ],
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "450 g",
+          "nom": "dinde hachée",
+          "special": {
+            "magasin": "Super C",
+            "prix": "4,99 $"
+          }
+        },
+        {
+          "quantite": "6",
+          "nom": "petites tortillas"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "épices à tacos"
+        },
+        {
+          "quantite": "1 tasse",
+          "nom": "laitue émincée"
+        }
+      ],
+      "etapes": [
+        "Je fais revenir la dinde en l’émiettant, 8 minutes.",
+        "J’ajoute les épices et un fond d’eau, puis je laisse réduire.",
+        "Je réchauffe les tortillas et je garnis."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-tacos-dinde.jpg"
+    },
+    {
+      "id": "courant-exemple-riz-oeufs",
+      "titre": "EXEMPLE — Riz frit aux œufs",
+      "phrase": "Ma recette pour le riz de la veille et les légumes du frigo.",
+      "type": "semaine",
+      "temps": 20,
+      "ingredients_en_special": [],
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "2 tasses",
+          "nom": "riz cuit froid"
+        },
+        {
+          "quantite": "2",
+          "nom": "œufs"
+        },
+        {
+          "quantite": "1 tasse",
+          "nom": "légumes mélangés"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "sauce soya"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        }
+      ],
+      "etapes": [
+        "Je brouille les œufs dans l’huile, puis je les réserve.",
+        "Je fais sauter les légumes, puis le riz.",
+        "Je remets les œufs, j’ajoute la sauce soya et je sers."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-riz-oeufs.jpg"
+    },
+    {
+      "id": "courant-exemple-saumon-plaque",
+      "titre": "EXEMPLE — Saumon sur la plaque",
+      "phrase": "Tout va sur la même tôle, et je n’ai presque pas de vaisselle.",
+      "type": "semaine",
+      "temps": 30,
+      "ingredients_en_special": [
+        {
+          "item": "pavés de saumon",
+          "magasin": "Metro",
+          "prix": "8,99 $"
+        }
+      ],
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "2",
+          "nom": "pavés de saumon",
+          "special": {
+            "magasin": "Metro",
+            "prix": "8,99 $"
+          }
+        },
+        {
+          "quantite": "400 g",
+          "nom": "petites pommes de terre"
+        },
+        {
+          "quantite": "200 g",
+          "nom": "haricots verts"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile d’olive"
+        },
+        {
+          "quantite": "1/2",
+          "nom": "citron"
+        }
+      ],
+      "etapes": [
+        "Je chauffe le four à 220 °C.",
+        "J’enfourne les pommes de terre huilées 15 minutes.",
+        "J’ajoute les haricots et le saumon, puis je poursuis 12 minutes.",
+        "Je sers avec le citron."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-saumon-plaque.jpg"
+    },
+    {
+      "id": "courant-exemple-omelette",
+      "titre": "EXEMPLE — Omelette aux pommes de terre",
+      "phrase": "Quand le souper doit être simple, je plie une grosse omelette paysanne.",
+      "type": "semaine",
+      "temps": 20,
+      "ingredients_en_special": [],
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "4",
+          "nom": "œufs"
+        },
+        {
+          "quantite": "2",
+          "nom": "pommes de terre moyennes"
+        },
+        {
+          "quantite": "1/2",
+          "nom": "oignon"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "Je fais dorer les pommes de terre en dés avec l’oignon, 10 minutes.",
+        "Je verse les œufs battus et je cuis à feu moyen.",
+        "Je plie l’omelette et je sers."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-omelette.jpg"
+    },
+    {
+      "id": "courant-exemple-tofu-legumes",
+      "titre": "EXEMPLE — Poêlée de tofu et légumes",
+      "phrase": "Un soir sans viande, avec ce qui est en spécial au comptoir des légumes.",
+      "type": "semaine",
+      "temps": 25,
+      "url": "https://www.ricardocuisine.com/",
+      "ingredients_en_special": []
+    },
+    {
+      "id": "courant-exemple-poulet-roti",
+      "titre": "EXEMPLE — Poulet rôti aux légumes racines",
+      "phrase": "Le samedi, j’aime un plat qui parfume la cuisine sans me coller au fourneau.",
+      "type": "fin-de-semaine",
+      "temps": 80,
+      "ingredients_en_special": [
+        {
+          "item": "poulet entier",
+          "magasin": "IGA",
+          "prix": "9,99 $",
+          "prix_regulier": "13,99 $"
+        }
+      ],
+      "reutilisation": "Le deuxième soir, le poulet devient une soupe.",
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "1",
+          "nom": "poulet entier",
+          "special": {
+            "magasin": "IGA",
+            "prix": "9,99 $",
+            "prix_regulier": "13,99 $"
+          }
+        },
+        {
+          "quantite": "4",
+          "nom": "carottes"
+        },
+        {
+          "quantite": "3",
+          "nom": "pommes de terre"
+        },
+        {
+          "quantite": "1",
+          "nom": "oignon"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        }
+      ],
+      "etapes": [
+        "Je chauffe le four à 200 °C.",
+        "Je badigeonne le poulet d’huile et je le pose dans un plat.",
+        "J’ajoute les légumes autour et je rôtis environ 1 heure 10.",
+        "Je laisse reposer 10 minutes avant de découper."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-poulet-roti.jpg"
+    },
+    {
+      "id": "courant-exemple-mijote-boeuf",
+      "titre": "EXEMPLE — Mijoté de bœuf aux carottes",
+      "phrase": "Le bœuf à mijoter devient tendre si on lui laisse le temps.",
+      "type": "fin-de-semaine",
+      "temps": 85,
+      "url": "https://www.ricardocuisine.com/",
+      "ingredients_en_special": [
+        {
+          "item": "bœuf à mijoter",
+          "magasin": "IGA",
+          "prix": "7,99 $/lb",
+          "prix_regulier": "10,99 $/lb"
+        }
+      ]
+    },
+    {
+      "id": "courant-exemple-lasagne",
+      "titre": "EXEMPLE — Petite lasagne du dimanche",
+      "phrase": "Je monte une petite lasagne pour deux, et le four fait le travail.",
+      "type": "fin-de-semaine",
+      "temps": 90,
+      "url": "https://www.ricardocuisine.com/",
+      "ingredients_en_special": []
+    },
+    {
+      "id": "courant-exemple-croustade",
+      "titre": "EXEMPLE — Croustade aux pommes",
+      "phrase": "Les Cortland tiennent à la cuisson. On la mange encore tiède.",
+      "type": "fin-de-semaine",
+      "temps": 55,
+      "ingredients_en_special": [
+        {
+          "item": "pommes Cortland",
+          "magasin": "Metro",
+          "prix": "3,99 $",
+          "prix_regulier": "5,49 $"
+        }
+      ],
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "4",
+          "nom": "pommes Cortland",
+          "special": {
+            "magasin": "Metro",
+            "prix": "3,99 $",
+            "prix_regulier": "5,49 $"
+          }
+        },
+        {
+          "quantite": "1/3 tasse",
+          "nom": "flocons d’avoine"
+        },
+        {
+          "quantite": "3 c. à soupe",
+          "nom": "cassonade"
+        },
+        {
+          "quantite": "3 c. à soupe",
+          "nom": "beurre froid"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "farine"
+        }
+      ],
+      "etapes": [
+        "Je chauffe le four à 190 °C.",
+        "Je tranche les pommes dans un petit plat.",
+        "Je sable l’avoine, la farine, la cassonade et le beurre, puis j’enfourne 35 minutes."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-croustade.jpg"
+    },
+    {
+      "id": "courant-exemple-brunch-oeufs",
+      "titre": "EXEMPLE — Brunch d’œufs et pommes de terre",
+      "phrase": "Pour un matin où l’on prend le temps, sans sortir le grand jeu.",
+      "type": "occasion",
+      "temps": 40,
+      "url": "https://www.ricardocuisine.com/",
+      "ingredients_en_special": []
+    },
+    {
+      "id": "courant-exemple-souper-fete",
+      "titre": "EXEMPLE — Souper simple pour recevoir",
+      "phrase": "Quand on a deux invités, je mise sur un plat à partager plutôt que sur un menu compliqué.",
+      "type": "occasion",
+      "temps": 70,
+      "url": "https://www.ricardocuisine.com/",
+      "ingredients_en_special": [
+        {
+          "item": "poulet entier",
+          "magasin": "IGA",
+          "prix": "9,99 $"
+        }
+      ]
+    }
+  ]
+}

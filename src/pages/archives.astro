@@ -22,6 +22,10 @@ const index = billets.map((billet) => ({
   ])],
   nbSpecials: billet.trouvailles.length,
   nbRecettes: billet.recettes.length,
+  rabaisVisibles: billet.rabais_visibles !== false,
+  recettesPdf: billet.recettes
+    .filter((recette) => recette.complete)
+    .map((recette) => ({ titre: recette.titre, slug: recette.slug, date: billet.date })),
 }));
 ---
 <Base titre="Archives" description="Tous les billets de Paul, avec recherche par ingrédient ou par épicerie." actif="archives">
@@ -95,9 +99,24 @@ const index = billets.map((billet) => ({
                   </div>
                 </div>
                 <div class="post-meta-row">
-                  <span>{billet.nbSpecials} spéciaux · {billet.nbRecettes} recettes</span>
+                  <span>
+                    {billet.rabaisVisibles
+                      ? `${billet.nbSpecials} spéciaux · ${billet.nbRecettes} recettes`
+                      : `${billet.nbRecettes} recettes`}
+                  </span>
                   <a class="recipe-link" href={`/billets/${billet.date}`}>Lire le billet →</a>
                 </div>
+                {billet.recettesPdf.length > 0 && (
+                  <ul class="archives-pdfs">
+                    {billet.recettesPdf.map((recette) => (
+                      <li>
+                        <a href={`/recettes/${recette.slug}`}>{recette.titre}</a>
+                        {' · '}
+                        <a href={`/pdf/${recette.date}/${recette.slug}.pdf`}>Télécharger en PDF</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>

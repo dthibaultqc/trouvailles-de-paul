@@ -16,7 +16,9 @@ export async function getStaticPaths() {
 }
 
 const { billet, courant } = Astro.props;
-const ancien = Boolean(courant && billet.date !== courant.date);
+const rabaisVisibles = billet.rabais_visibles !== false;
+const semaineEnCours = courant && courant.rabais_visibles !== false ? courant : null;
+const ancien = !rabaisVisibles;
 const validite = libelleValidite(billet);
 const semaine = billet.recettes.filter((recette) => recette.type === 'semaine');
 const fin = billet.recettes.filter((recette) => recette.type === 'fin-de-semaine');
@@ -30,7 +32,11 @@ const occasions = billet.recettes.filter((recette) => recette.type === 'occasion
         {ancien && (
           <p class="bandeau-ancien">
             Billet de la semaine du {formaterDateLongue(billet.date)}, les spéciaux ne sont plus en vigueur.
-            {' '}<a href={`/billets/${courant.date}`}>Voir la semaine en cours</a>
+            {semaineEnCours && semaineEnCours.date !== billet.date && (
+              <>
+                {' '}<a href={`/billets/${semaineEnCours.date}`}>Voir la semaine en cours</a>
+              </>
+            )}
           </p>
         )}
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -54,7 +60,7 @@ const occasions = billet.recettes.filter((recette) => recette.type === 'occasion
           </div>
         </div>
         <nav class="sommaire" aria-label="Sommaire du billet">
-          <a class="chip" href="#trouvailles">Trouvailles</a>
+          {rabaisVisibles && <a class="chip" href="#trouvailles">Trouvailles</a>}
           <a class="chip" href="#recettes-semaine">Recettes de semaine</a>
           <a class="chip" href="#fin-de-semaine">Fin de semaine</a>
           <a class="chip" href="#occasions">Occasions</a>
@@ -71,10 +77,14 @@ const occasions = billet.recettes.filter((recette) => recette.type === 'occasion
       </div>
     </div>
 
-    <PanierSemaine billet={billet} />
-    <Trouvailles billet={billet} />
-    <EconomiesSemaine billet={billet} />
-    <ListeEpicerie billet={billet} />
+    {rabaisVisibles && (
+      <>
+        <PanierSemaine billet={billet} />
+        <Trouvailles billet={billet} />
+        <EconomiesSemaine billet={billet} />
+        <ListeEpicerie billet={billet} />
+      </>
+    )}
     <AstucesAntigaspi billet={billet} />
 
     <section class="section" id="recettes-semaine">

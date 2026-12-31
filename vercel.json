@@ -9,5 +9,11 @@
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/rebuild-quotidien",
+      "schedule": "10 5 * * *"
+    }
   ]
 }

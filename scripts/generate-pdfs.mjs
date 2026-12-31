@@ -296,51 +296,53 @@ async function pdfBillet(billet) {
   doc.moveDown(0.3);
   paragraphe(doc, billet.intro, { taille: 10 });
 
-  titreSection(doc, 'Les trouvailles en spécial');
-  const deals = new Set(billet.meilleurs_deals ?? []);
-  for (const groupe of trouvaillesParEpicerie(billet.trouvailles)) {
-    assurerPlace(doc, 24);
-    doc.font('Sans-Bold').fontSize(11).fillColor(COULEURS.sapin).text(groupe.epicerie);
-    for (const item of groupe.items) {
-      assurerPlace(doc, 40);
-      const extra = deals.has(item.id) ? '  ·  Meilleur deal' : '';
-      paragraphe(doc, `${item.produit} — ${item.prix}${extra}`, { taille: 10 });
-      const details = [];
-      if (item.format) details.push(`Format : ${item.format}`);
-      if (item.prix_regulier) details.push(`Prix régulier : ${item.prix_regulier}`);
-      if (details.length) paragraphe(doc, details.join('  ·  '), { taille: 8, couleur: COULEURS.doux });
-      if (item.pourquoi_jaime) {
-        paragraphe(doc, `Pourquoi j'aime : ${item.pourquoi_jaime}`, { italique: true, taille: 9 });
+  if (billet.rabais_visibles !== false) {
+    titreSection(doc, 'Les trouvailles en spécial');
+    const deals = new Set(billet.meilleurs_deals ?? []);
+    for (const groupe of trouvaillesParEpicerie(billet.trouvailles)) {
+      assurerPlace(doc, 24);
+      doc.font('Sans-Bold').fontSize(11).fillColor(COULEURS.sapin).text(groupe.epicerie);
+      for (const item of groupe.items) {
+        assurerPlace(doc, 40);
+        const extra = deals.has(item.id) ? '  ·  Meilleur deal' : '';
+        paragraphe(doc, `${item.produit} — ${item.prix}${extra}`, { taille: 10 });
+        const details = [];
+        if (item.format) details.push(`Format : ${item.format}`);
+        if (item.prix_regulier) details.push(`Prix régulier : ${item.prix_regulier}`);
+        if (details.length) paragraphe(doc, details.join('  ·  '), { taille: 8, couleur: COULEURS.doux });
+        if (item.pourquoi_jaime) {
+          paragraphe(doc, `Pourquoi j'aime : ${item.pourquoi_jaime}`, { italique: true, taille: 9 });
+        }
+        doc.moveDown(0.15);
       }
-      doc.moveDown(0.15);
     }
-  }
 
-  const total = totalEconomiesCirculaire(billet.trouvailles);
-  if (total) {
-    titreSection(doc, 'Les économies de la semaine');
-    for (const item of meilleursRabaisParEpicerie(billet.trouvailles)) {
+    const total = totalEconomiesCirculaire(billet.trouvailles);
+    if (total) {
+      titreSection(doc, 'Les économies de la semaine');
+      for (const item of meilleursRabaisParEpicerie(billet.trouvailles)) {
+        paragraphe(
+          doc,
+          `${item.trouvaille.epicerie} : ${item.trouvaille.produit} — ${item.trouvaille.prix} (rég. ${item.trouvaille.prix_regulier})`,
+          { taille: 9 },
+        );
+      }
       paragraphe(
         doc,
-        `${item.trouvaille.epicerie} : ${item.trouvaille.produit} — ${item.trouvaille.prix} (rég. ${item.trouvaille.prix_regulier})`,
+        `Somme des écarts relevés : ${formatArgent(total.montant)} (${total.etiquette}).`,
         { taille: 9 },
       );
+    } else {
+      titreSection(doc, 'Mes trouvailles phares');
+      paragraphe(doc, "Aucun prix régulier n'était indiqué : aucun montant d'économie n'est affiché.", { taille: 9 });
     }
-    paragraphe(
-      doc,
-      `Somme des écarts relevés : ${formatArgent(total.montant)} (${total.etiquette}).`,
-      { taille: 9 },
-    );
-  } else {
-    titreSection(doc, 'Mes trouvailles phares');
-    paragraphe(doc, "Aucun prix régulier n'était indiqué : aucun montant d'économie n'est affiché.", { taille: 9 });
-  }
 
-  titreSection(doc, "Liste d'épicerie, par magasin");
-  for (const groupe of listeEpicerieParMagasin(billet)) {
-    doc.font('Sans-Bold').fontSize(10).fillColor(COULEURS.encre).text(groupe.epicerie);
-    for (const article of groupe.articles) {
-      paragraphe(doc, `•  ${article.nom} — ${article.prix}  ·  ${article.recette}`, { taille: 8 });
+    titreSection(doc, "Liste d'épicerie, par magasin");
+    for (const groupe of listeEpicerieParMagasin(billet)) {
+      doc.font('Sans-Bold').fontSize(10).fillColor(COULEURS.encre).text(groupe.epicerie);
+      for (const article of groupe.articles) {
+        paragraphe(doc, `•  ${article.nom} — ${article.prix}  ·  ${article.recette}`, { taille: 8 });
+      }
     }
   }
 
