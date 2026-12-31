@@ -1,0 +1,114 @@
+---
+import type { BilletCharge } from '../lib/types';
+import { formaterDateLongue, formaterPeriode, formaterTemps, libelleMoment } from '../lib/format';
+import { grouperSpeciaux, recettesParMoment } from '../lib/billets';
+
+interface Props {
+  billet: BilletCharge;
+  titreComme?: 'h1' | 'h2';
+}
+
+const { billet, titreComme = 'h1' } = Astro.props;
+const Titre = titreComme;
+const groupes = grouperSpeciaux(billet.speciaux);
+const { semaine, finDeSemaine } = recettesParMoment(billet.recettes);
+---
+
+<article>
+  {
+    billet.exemple && (
+      <p class="exemple-banner" role="status">
+        EXEMPLE — ce billet n'est pas publié. Il sert seulement à montrer la mise en page.
+      </p>
+    )
+  }
+
+  <p class="section-kicker">{formaterDateLongue(billet.date)}</p>
+  <Titre class="billet-title">{billet.titre}</Titre>
+  <p class="intro">{billet.intro}</p>
+  <p class="muted">{formaterPeriode(billet.periodeCirculaire.debut, billet.periodeCirculaire.fin)}</p>
+  <p class="disclaimer">Prix tirés des circulaires ; vérifiez en magasin.</p>
+
+  <section class="section" aria-labelledby="speciaux-titre">
+    <p class="section-kicker">Circulaires</p>
+    <h2 id="speciaux-titre">Mes trouvailles en spécial</h2>
+    {
+      groupes.map((groupe) => (
+        <div class="store-group">
+          <h3>{groupe.epicerie}</h3>
+          <div class="card-grid">
+            {groupe.items.map((special) => (
+              <article class="card">
+                <div class="card__top">
+                  <h4>{special.produit}</h4>
+                  <p class="price">{special.prix}</p>
+                </div>
+                <p class="muted">
+                  {special.format} · {special.periode}
+                </p>
+                <p>{special.commentaire}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="section" aria-labelledby="recettes-titre">
+    <p class="section-kicker">Pour deux</p>
+    <h2 id="recettes-titre">Mes recettes de la semaine</h2>
+
+    {
+      semaine.length > 0 && (
+        <>
+          <h3>Soirs de semaine · 30 minutes ou moins</h3>
+          <div class="recipe-grid">
+            {semaine.map((recette) => (
+              <article class="card">
+                <p class="meta-label">{libelleMoment(recette.moment)}</p>
+                <h4>{recette.titre}</h4>
+                <p>{recette.description}</p>
+                <ul class="chips">
+                  <li class="chip">{formaterTemps(recette.tempsMinutes)}</li>
+                  {recette.speciauxUtilises.map((special) => (
+                    <li class="chip">{special}</li>
+                  ))}
+                </ul>
+                <a class="recipe-link" href={recette.lien} rel="noopener noreferrer">
+                  Voir la recette complète
+                </a>
+              </article>
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    {
+      finDeSemaine.length > 0 && (
+        <>
+          <h3>Fin de semaine</h3>
+          <div class="recipe-grid">
+            {finDeSemaine.map((recette) => (
+              <article class="card">
+                <p class="meta-label">{libelleMoment(recette.moment)}</p>
+                <h4>{recette.titre}</h4>
+                <p>{recette.description}</p>
+                <ul class="chips">
+                  <li class="chip">{formaterTemps(recette.tempsMinutes)}</li>
+                  {recette.speciauxUtilises.map((special) => (
+                    <li class="chip">{special}</li>
+                  ))}
+                </ul>
+                <a class="recipe-link" href={recette.lien} rel="noopener noreferrer">
+                  Voir la recette complète
+                </a>
+              </article>
+            ))}
+          </div>
+        </>
+      )
+    }
+  </section>
+</article>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import BilletView from '../../components/BilletView.astro';
+import { chargerBilletsPublies } from '../../lib/billets';
+
+export async function getStaticPaths() {
+  const billets = await chargerBilletsPublies();
+  return billets.map((billet) => ({
+    params: { slug: billet.slug },
+    props: { billet },
+  }));
+}
+
+const { billet } = Astro.props;
+---
+
+<Base title={billet.titre} description={billet.intro} current="billet">
+  <p><a href="/archives">← Retour aux archives</a></p>
+  <BilletView billet={billet} />
+</Base>

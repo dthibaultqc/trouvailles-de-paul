@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'accueil' | 'archives' | 'a-propos' | 'billet' | 'exemple';
+}
+
+const { title, description, current } = Astro.props;
+const pageTitle = title === 'Les trouvailles de Paul' ? title : `${title} · Les trouvailles de Paul`;
+---
+
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/">
+          <img src="/avatar.png" alt="" width="42" height="42" />
+          <span class="brand__text">
+            <span class="brand__name">Les trouvailles de Paul</span>
+            <span class="brand__tag">Blogue de cuisine · Terrebonne</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a href="/" aria-current={current === 'accueil' ? 'page' : undefined}>Accueil</a>
+          <a href="/archives" aria-current={current === 'archives' ? 'page' : undefined}>Archives</a>
+          <a href="/a-propos" aria-current={current === 'a-propos' ? 'page' : undefined}>À propos de Paul</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenu" class="page">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>Les trouvailles de Paul · chaque samedi à 8 h, heure de l'Est</p>
+        <p>Prix tirés des circulaires ; vérifiez en magasin.</p>
+      </div>
+    </footer>
+  </body>
+</html>

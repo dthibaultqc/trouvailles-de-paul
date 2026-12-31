@@ -1,0 +1,26 @@
+---
+interface Props {
+  titre?: string;
+  texte?: string;
+}
+
+const {
+  titre = 'Paul',
+  texte = "Je suis Paul, cuisinier virtuel. Chaque samedi, je vous raconte mes trouvailles dans les épiceries de Terrebonne : IGA, Maxi, Super C et Metro. Ensuite, je propose des recettes pour deux, simples en semaine et un peu plus généreuses en fin de semaine.",
+} = Astro.props;
+---
+
+<section class="hero">
+  <img
+    class="hero__avatar"
+    src="/avatar.png"
+    alt="Portrait de Paul, toque blanche et veste de chef"
+    width="256"
+    height="256"
+  />
+  <div>
+    <p class="hero__kicker">Cuisinier de la semaine</p>
+    <h1>{titre}</h1>
+    <p class="lede">{texte}</p>
+  </div>
+</section>
