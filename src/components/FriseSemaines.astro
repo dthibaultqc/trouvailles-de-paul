@@ -1,0 +1,105 @@
+---
+import { formaterDateCourte, formaterDateLongue, grouperFrise } from '../lib/billets.mjs';
+
+const { billets, semaineActive } = Astro.props;
+const groupes = grouperFrise(billets);
+const chrono = [...billets].sort((a, b) => (a.date < b.date ? -1 : 1));
+const index = chrono.findIndex((billet) => billet.date === semaineActive);
+const precedente = index > 0 ? chrono[index - 1] : null;
+const suivante = index >= 0 && index < chrono.length - 1 ? chrono[index + 1] : null;
+const cetteSemaine = billets[0] ?? null;
+---
+{billets.length > 0 && (
+  <nav class="frise" aria-label="Semaines publiées">
+    <div class="container frise-inner">
+      {precedente ? (
+        <a class="frise-fleche" href={`/billets/${precedente.date}`} aria-label={`Semaine précédente, ${formaterDateLongue(precedente.date)}`}>←</a>
+      ) : (
+        <span class="frise-fleche is-disabled" aria-hidden="true">←</span>
+      )}
+
+      <div class="frise-piste" id="frise-piste" tabindex="0" role="list">
+        {groupes.map((annee) => (
+          <div class="frise-annee">
+            <span class="frise-annee-label">{annee.annee}</span>
+            {annee.mois.map((mois) => (
+              <div class="frise-mois">
+                <span class="frise-mois-label">{mois.libelle}</span>
+                <div class="frise-points">
+                  {mois.billets.map((billet) => {
+                    const actif = billet.date === semaineActive;
+                    return (
+                      <a
+                        class:list={['frise-point', { actif }]}
+                        href={`/billets/${billet.date}`}
+                        role="listitem"
+                        aria-current={actif ? 'page' : undefined}
+                        aria-label={`${formaterDateLongue(billet.date)}${billet.exemple ? ', exemple' : ''}`}
+                        data-actif={actif ? 'true' : undefined}
+                      >
+                        <span class="frise-pastille" aria-hidden="true"></span>
+                        <span class="frise-date">{formaterDateCourte(billet.date)}</span>
+                        {billet.exemple && <span class="frise-exemple">EXEMPLE</span>}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      {suivante ? (
+        <a class="frise-fleche" href={`/billets/${suivante.date}`} aria-label={`Semaine suivante, ${formaterDateLongue(suivante.date)}`}>→</a>
+      ) : (
+        <span class="frise-fleche is-disabled" aria-hidden="true">→</span>
+      )}
+
+      <label class="frise-choix">
+        <span class="frise-choix-label">Choisir une semaine</span>
+        <select id="choisir-semaine" aria-label="Choisir une semaine">
+          {groupes.map((annee) => (
+            annee.mois.map((mois) => (
+              <optgroup label={`${mois.libelle} ${annee.annee}`}>
+                {mois.billets.map((billet) => (
+                  <option value={`/billets/${billet.date}`} selected={billet.date === semaineActive}>
+                    {formaterDateCourte(billet.date)}{billet.exemple ? ' · EXEMPLE' : ''}
+                  </option>
+                ))}
+              </optgroup>
+            ))
+          ))}
+        </select>
+      </label>
+
+      {cetteSemaine && (
+        <a class="btn btn-outline frise-aujourdhui" href={`/billets/${cetteSemaine.date}`}>Cette semaine</a>
+      )}
+    </div>
+  </nav>
+)}
+
+<script>
+  const piste = document.querySelector('#frise-piste');
+  const actif = piste?.querySelector('[data-actif="true"]');
+  actif?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+
+  document.querySelector('#choisir-semaine')?.addEventListener('change', (event) => {
+    const cible = event.target.value;
+    if (cible) window.location.href = cible;
+  });
+
+  piste?.addEventListener('keydown', (event) => {
+    const points = [...piste.querySelectorAll('.frise-point')];
+    const courant = points.findIndex((point) => point === document.activeElement || point.getAttribute('data-actif') === 'true');
+    if (event.key === 'ArrowRight' && courant < points.length - 1) {
+      event.preventDefault();
+      points[courant + 1].focus();
+    }
+    if (event.key === 'ArrowLeft' && courant > 0) {
+      event.preventDefault();
+      points[courant - 1].focus();
+    }
+  });
+</script>

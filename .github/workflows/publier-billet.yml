@@ -1,0 +1,108 @@
+name: Publication automatique des billets
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publier:
+    if: startsWith(github.head_ref, 'billet/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Vérifier la branche, les fichiers et le billet
+        id: controle
+        env:
+          BRANCHE: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          echo "eligible=false" >> "$GITHUB_OUTPUT"
+          echo "valide=false" >> "$GITHUB_OUTPUT"
+
+          if [[ ! "$BRANCHE" =~ ^billet/[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "La branche doit s'appeler billet/AAAA-MM-JJ." > /tmp/raison.txt
+            exit 0
+          fi
+
+          DATE="${BRANCHE#billet/}"
+          mapfile -t FICHIERS < <(git diff --name-only "origin/${BASE}...HEAD")
+          if [[ ${#FICHIERS[@]} -eq 0 ]]; then
+            echo "La pull request ne modifie aucun fichier." > /tmp/raison.txt
+            exit 0
+          fi
+
+          AUTRE=0
+          for fichier in "${FICHIERS[@]}"; do
+            if [[ "$fichier" == "billets/${DATE}.json" ]]; then
+              continue
+            fi
+            if [[ "$fichier" == assets/billets/${DATE}/* ]]; then
+              continue
+            fi
+            AUTRE=1
+            echo "Fichier hors périmètre : $fichier"
+          done
+          if [[ "$AUTRE" -eq 1 ]]; then
+            echo "Cette pull request touche autre chose que billets/${DATE}.json ou assets/billets/${DATE}/. Elle ne sera pas fusionnée automatiquement." > /tmp/raison.txt
+            exit 0
+          fi
+
+          echo "eligible=true" >> "$GITHUB_OUTPUT"
+
+          if [[ ! -f "billets/${DATE}.json" ]]; then
+            echo "Le fichier billets/${DATE}.json est absent." > /tmp/raison.txt
+            exit 0
+          fi
+
+          if grep -q '"exemple"[[:space:]]*:[[:space:]]*true' "billets/${DATE}.json"; then
+            echo "Un billet marqué exemple ne se publie pas automatiquement." > /tmp/raison.txt
+            exit 0
+          fi
+
+          if node scripts/valider-fichier.mjs "billets/${DATE}.json" > /tmp/validation.txt 2>&1; then
+            echo "valide=true" >> "$GITHUB_OUTPUT"
+            cat /tmp/validation.txt
+          else
+            cat /tmp/validation.txt > /tmp/raison.txt
+            cat /tmp/validation.txt
+          fi
+
+      - name: Commenter si la fusion automatique est refusée
+        if: steps.controle.outputs.valide != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RAISON="$(cat /tmp/raison.txt 2>/dev/null || echo 'La validation a échoué.')"
+          gh pr comment "${{ github.event.pull_request.number }}" --body "$(cat <<EOF
+          La publication automatique a été refusée. La pull request reste ouverte.
+
+          ${RAISON}
+
+          Corrige le fichier, pousse un nouveau commit sur la même branche, et la validation recommencera.
+          EOF
+          )"
+          if [[ "${{ steps.controle.outputs.eligible }}" == "true" ]]; then
+            exit 1
+          fi
+
+      - name: Fusionner si tout est valide
+        if: steps.controle.outputs.eligible == 'true' && steps.controle.outputs.valide == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr merge "${{ github.event.pull_request.number }}" --squash --delete-branch

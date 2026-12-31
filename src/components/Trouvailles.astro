@@ -1,0 +1,67 @@
+---
+import { pourcentageRabais, trouvaillesParEpicerie } from '../lib/economies.mjs';
+import { EPICERIES } from '../lib/constants.mjs';
+import { libelleValidite } from '../lib/normaliser.mjs';
+
+const { billet } = Astro.props;
+const groupes = trouvaillesParEpicerie(billet.trouvailles);
+const deals = new Set(billet.meilleurs_deals ?? []);
+const ordre = EPICERIES.filter((nom) => groupes.some((g) => g.epicerie === nom));
+const validite = libelleValidite(billet);
+---
+<section class="section-tight" id="trouvailles">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Épiceries de Terrebonne</span>
+        <h2 style="margin-top:6px;">Mes trouvailles par épicerie</h2>
+        {validite && <p>{validite}</p>}
+        <p>Le prix régulier et la pastille de rabais n'apparaissent que si la circulaire les indique.</p>
+      </div>
+    </div>
+    <div class="stores-stack">
+      {ordre.map((nom, index) => {
+        const groupe = groupes.find((g) => g.epicerie === nom);
+        return (
+          <section class="store-block">
+            <div class="store-block-head">
+              <div class="store-block-title">
+                <span class="store-tag"><span class="store-tag-num">{String(index + 1).padStart(2, '0')}</span> {nom}</span>
+                <span class="store-block-count">{groupe.items.length} trouvaille{groupe.items.length > 1 ? 's' : ''}</span>
+              </div>
+              {validite && <span class="special-validity">{validite}</span>}
+            </div>
+            <div class="store-items-grid">
+              {groupe.items.map((item) => {
+                const pct = pourcentageRabais(item);
+                return (
+                  <article class="store-item">
+                    <div>
+                      <div class="store-item-top">
+                        <div>
+                          <div class="store-item-name">{item.produit}</div>
+                          {item.format && <div class="store-item-sub">{item.format}</div>}
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                          {pct != null && <span class="save-badge">-{pct} %</span>}
+                          {deals.has(item.id) && <span class="badge-deal">Meilleur deal</span>}
+                        </div>
+                      </div>
+                      <div class="price-row" style="margin-top:10px;">
+                        <span class="price-special">{item.prix}</span>
+                        {item.prix_regulier && <span class="price-regular">rég. {item.prix_regulier}</span>}
+                      </div>
+                    </div>
+                    {item.pourquoi_jaime && (
+                      <div class="store-item-why"><strong>Pourquoi j'aime :</strong> {item.pourquoi_jaime}</div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</section>

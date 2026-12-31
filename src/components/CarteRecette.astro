@@ -1,0 +1,41 @@
+---
+import { libelleType } from '../lib/normaliser.mjs';
+
+const { recette } = Astro.props;
+const type = recette.type;
+---
+<article class:list={['recipe-card', { weekend: type === 'fin-de-semaine', occasion: type === 'occasion' }]} id={recette.slug}>
+  <div>
+    <div class="recipe-badges">
+      {type === 'fin-de-semaine' ? (
+        <span class="badge-weekend">Fin de semaine · {recette.temps} min</span>
+      ) : type === 'occasion' ? (
+        <span class="badge-occasion">Occasion · {recette.temps} min</span>
+      ) : (
+        <span class="badge-time">{recette.temps} min · Soir de semaine</span>
+      )}
+      <span class="badge-servings">Pour 2</span>
+      {recette.complete && <span class="badge-paul">Recette de Paul</span>}
+      {recette.exemple && <span class="badge-exemple">EXEMPLE</span>}
+    </div>
+    <h3 style="margin-top:12px;">{recette.titre}</h3>
+    <p class="recipe-desc">{recette.phrase}</p>
+    {recette.ingredients_en_special?.length > 0 && (
+      <div class="recipe-ingredients" style="margin-top:14px;">
+        {recette.ingredients_en_special.map((item) => (
+          <span class="ing-tag">{item.item} · {item.magasin} · {item.prix}</span>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class="recipe-footer">
+    <span class="meta">{libelleType(type)}</span>
+    {recette.complete ? (
+      <a class="recipe-link" href={`/recettes/${recette.slug}`}>Voir la recette complète →</a>
+    ) : recette.url ? (
+      <a class="recipe-link" href={recette.url} rel="noopener noreferrer">Voir la recette complète →</a>
+    ) : (
+      <span class="meta">Carte de la semaine</span>
+    )}
+  </div>
+</article>

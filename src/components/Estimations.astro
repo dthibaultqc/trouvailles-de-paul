@@ -1,0 +1,26 @@
+---
+import { economiesRecette } from '../lib/economies.mjs';
+import { formatArgent } from '../lib/argent.mjs';
+
+const { recette } = Astro.props;
+const { cout, economie } = economiesRecette(recette);
+---
+{(cout || economie) && (
+  <p class="meta">
+    {cout && (
+      <>
+        Coût estimé pour deux : <strong>{formatArgent(cout.montant)}</strong>
+        {' '}
+        <span class="badge-estimation">{cout.etiquette}</span>
+      </>
+    )}
+    {cout && economie && ' · '}
+    {economie && (
+      <>
+        Économie estimée grâce aux spéciaux : <strong>{formatArgent(economie.montant)}</strong>
+        {' '}
+        <span class="badge-estimation">{economie.etiquette}</span>
+      </>
+    )}
+  </p>
+)}

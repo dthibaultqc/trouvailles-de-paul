@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import RecetteComplete from '../../components/RecetteComplete.astro';
+import { lireToutesLesRecettes, formaterDateLongue } from '../../lib/billets.mjs';
+
+export async function getStaticPaths() {
+  const toutes = await lireToutesLesRecettes();
+  const courant = toutes[0]?.billet ?? null;
+  const billets = [...new Map(toutes.map(({ billet }) => [billet.date, billet])).values()];
+  const semaineCourante = billets.sort((a, b) => (a.date < b.date ? 1 : -1))[0] ?? courant;
+  return toutes.map(({ recette, billet }) => ({
+    params: { slug: recette.slug },
+    props: { recette, billet, courant: semaineCourante },
+  }));
+}
+
+const { recette, billet, courant } = Astro.props;
+const ancien = Boolean(courant && billet.date !== courant.date);
+---
+<Base titre={recette.titre} description={recette.phrase} actif="billet" montrerFrise={true} semaineActive={billet.date}>
+  <section class="section-tight page-recette">
+    <div class="container container-narrow">
+      {billet.exemple && <p class="exemple-bandeau">EXEMPLE — recette originale de démonstration, exclue de la production.</p>}
+      {ancien && (
+        <p class="bandeau-ancien">
+          Billet de la semaine du {formaterDateLongue(billet.date)}, les spéciaux ne sont plus en vigueur.
+          {' '}<a href={`/billets/${courant.date}`}>Voir la semaine en cours</a>
+          . La recette reste utilisable.
+        </p>
+      )}
+      <nav class="breadcrumb no-print" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/billets/${billet.date}`}>{formaterDateLongue(billet.date)}</a>
+        <span aria-hidden="true">/</span>
+        <span>{recette.titre}</span>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Pour 2 · {recette.temps} min</p>
+      <h1 style="margin-top:8px;">{recette.titre}</h1>
+      <RecetteComplete recette={recette} />
+    </div>
+  </section>
+</Base>

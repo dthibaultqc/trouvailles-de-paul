@@ -1,0 +1,36 @@
+{
+  "semaine": "2026-12-05",
+  "exemple": true,
+  "titre": "EXEMPLE — Une semaine de soupes et de plaques",
+  "intro": "EXEMPLE de billet pour montrer la frise des semaines. Les prix sont fictifs.",
+  "circulaires": {
+    "debut": "2026-12-03",
+    "fin": "2026-12-09"
+  },
+  "trouvailles": [
+    {
+      "id": "ex1205-carottes",
+      "magasin": "Maxi",
+      "produit": "Carottes",
+      "prix": "1,49 $",
+      "format": "sac de 2 lb"
+    }
+  ],
+  "recettes": [
+    {
+      "id": "ex1205-soupe",
+      "titre": "EXEMPLE — Soupe de carottes",
+      "phrase": "Une soupe douce pour un soir froid.",
+      "type": "semaine",
+      "temps": 30,
+      "url": "https://www.ricardocuisine.com/",
+      "ingredients_en_special": [
+        {
+          "item": "carottes",
+          "magasin": "Maxi",
+          "prix": "1,49 $"
+        }
+      ]
+    }
+  ]
+}
