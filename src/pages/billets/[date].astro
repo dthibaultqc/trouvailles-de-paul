@@ -1,9 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Trouvailles from '../../components/Trouvailles.astro';
-import PanierSemaine from '../../components/PanierSemaine.astro';
-import EconomiesSemaine from '../../components/EconomiesSemaine.astro';
-import ListeEpicerie from '../../components/ListeEpicerie.astro';
 import AstucesAntigaspi from '../../components/AstucesAntigaspi.astro';
 import CarteRecette from '../../components/CarteRecette.astro';
 import { lireBilletsPublies, formaterDateLongue } from '../../lib/billets.mjs';
@@ -23,8 +20,13 @@ const validite = libelleValidite(billet);
 const semaine = billet.recettes.filter((recette) => recette.type === 'semaine');
 const fin = billet.recettes.filter((recette) => recette.type === 'fin-de-semaine');
 const occasions = billet.recettes.filter((recette) => recette.type === 'occasion');
+const paragraphesIntro = String(billet.intro ?? '')
+  .split(/\n\s*\n/)
+  .map((paragraphe) => paragraphe.trim())
+  .filter(Boolean);
+const descriptionIntro = paragraphesIntro.join(' ');
 ---
-<Base titre={billet.titre} description={billet.intro} actif="billet" montrerFrise={true} semaineActive={billet.date}>
+<Base titre={billet.titre} description={descriptionIntro} actif="billet" montrerFrise={true} semaineActive={billet.date}>
   <article>
     <div class="container">
       <div class="container-narrow article-header">
@@ -70,22 +72,14 @@ const occasions = billet.recettes.filter((recette) => recette.type === 'occasion
 
     <div class="container">
       <div class="container-narrow article-intro">
-        <p>{billet.intro}</p>
+        {paragraphesIntro.map((paragraphe) => <p>{paragraphe}</p>)}
         <p>
           <a class="btn btn-discret" href={`/pdf/billets/${billet.date}.pdf`}>Télécharger le billet complet (PDF)</a>
         </p>
       </div>
     </div>
 
-    {rabaisVisibles && (
-      <>
-        <PanierSemaine billet={billet} />
-        <Trouvailles billet={billet} />
-        <EconomiesSemaine billet={billet} />
-        <ListeEpicerie billet={billet} />
-      </>
-    )}
-    <AstucesAntigaspi billet={billet} />
+    {rabaisVisibles && <Trouvailles billet={billet} />}
 
     <section class="section" id="recettes-semaine">
       <div class="container">
@@ -127,6 +121,8 @@ const occasions = billet.recettes.filter((recette) => recette.type === 'occasion
         </div>
       </div>
     </section>
+
+    <AstucesAntigaspi billet={billet} />
 
     <div class="container">
       <div class="container-narrow">

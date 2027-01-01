@@ -83,6 +83,28 @@ test('la pastille Végé apparaît sur le billet, la recette et le PDF d’aper�
   assert.doesNotMatch(autreHtml, /aria-label="Végétarien"/);
   assert.match(billetPaul, /🌿 Tofu croustillant/);
   assert.match(billetPaul, /Mes trouvailles par épicerie/);
+  assert.match(billetPaul, /Astuces anti-gaspillage/);
+  assert.match(billetPaul, /aria-label="Végétarien"|🌿/);
+  assert.match(billetPaul, /laissez-moi vous dire que j'ai le sourire/);
+  assert.match(billetPaul, /osso buco de veau à la gremolata/);
+  assert.match(billetPaul, /j'ajoute cinq repas végétariens complets/);
+  assert.doesNotMatch(billetPaul, /Les économies de la semaine/);
+  assert.doesNotMatch(billetPaul, /Mon panier de la semaine/);
+  assert.doesNotMatch(billetPaul, /Liste d'épicerie, par magasin/);
+  const debutIntro = billetPaul.indexOf('article-intro');
+  const introPaul = billetPaul.slice(
+    debutIntro,
+    billetPaul.indexOf('<p><a class="btn btn-discret"', debutIntro),
+  );
+  assert.equal((introPaul.match(/<p>/g) ?? []).length, 3);
+  const introOrdre = billetPaul.indexOf('laissez-moi vous dire que j\'ai le sourire');
+  const trouvaillesOrdre = billetPaul.indexOf('id="trouvailles"');
+  const recettesOrdre = billetPaul.indexOf('id="recettes-semaine"');
+  const occasionsOrdre = billetPaul.indexOf('id="occasions"');
+  const astucesOrdre = billetPaul.indexOf('id="antigaspi"');
+  assert.ok(introOrdre < trouvaillesOrdre);
+  assert.ok(trouvaillesOrdre < recettesOrdre);
+  assert.ok(occasionsOrdre < astucesOrdre);
 
   const { stdout } = await execFileAsync('pdftotext', ['-layout', 'dist/pdf/2027-01-07/apercu-soupe-lentilles.pdf', '-']);
   assert.match(stdout, /Végé/);
