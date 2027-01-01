@@ -7,7 +7,8 @@ import { NOM_BLOGUE, SLOGAN } from '../lib/constants.mjs';
 
 const billets = await lireBilletsPublies();
 const semaine = billets[0] ?? null;
-const vedettes = semaine ? coupsDeCoeur(semaine) : [];
+const rabaisVisibles = Boolean(semaine && semaine.rabais_visibles !== false);
+const vedettes = rabaisVisibles ? coupsDeCoeur(semaine) : [];
 const deals = new Set(semaine?.meilleurs_deals ?? []);
 ---
 <Base titre={NOM_BLOGUE} actif="accueil" montrerFrise={Boolean(semaine)} semaineActive={semaine?.date}>
@@ -70,6 +71,7 @@ const deals = new Set(semaine?.meilleurs_deals ?? []);
           </article>
         </div>
       </section>
+      {rabaisVisibles && (
       <section class="section">
         <div class="container">
           <div class="section-head">
@@ -111,6 +113,7 @@ const deals = new Set(semaine?.meilleurs_deals ?? []);
           </div>
         </div>
       </section>
+      )}
 
       <section class="section" style="padding-top:12px;">
         <div class="container">

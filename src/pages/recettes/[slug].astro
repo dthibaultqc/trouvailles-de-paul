@@ -16,7 +16,8 @@ export async function getStaticPaths() {
 }
 
 const { recette, billet, courant } = Astro.props;
-const ancien = Boolean(courant && billet.date !== courant.date);
+const semaineEnCours = courant && courant.rabais_visibles !== false ? courant : null;
+const ancien = billet.rabais_visibles === false;
 ---
 <Base titre={recette.titre} description={recette.phrase} actif="billet" montrerFrise={true} semaineActive={billet.date}>
   <section class="section-tight page-recette">
@@ -25,7 +26,11 @@ const ancien = Boolean(courant && billet.date !== courant.date);
       {ancien && (
         <p class="bandeau-ancien">
           Billet de la semaine du {formaterDateLongue(billet.date)}, les spéciaux ne sont plus en vigueur.
-          {' '}<a href={`/billets/${courant.date}`}>Voir la semaine en cours</a>
+          {semaineEnCours && semaineEnCours.date !== billet.date && (
+            <>
+              {' '}<a href={`/billets/${semaineEnCours.date}`}>Voir la semaine en cours</a>
+            </>
+          )}
           . La recette reste utilisable.
         </p>
       )}

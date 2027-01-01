@@ -8,7 +8,7 @@
     "dev": "node scripts/validate-billets.mjs && node scripts/copier-assets.mjs && astro dev",
     "validate": "node scripts/validate-billets.mjs",
     "valider": "node scripts/valider-fichier.mjs",
-    "test": "node --test scripts/validate-billets.test.mjs scripts/vegetarien.test.mjs",
+    "test": "node --test --test-concurrency=1 scripts/validate-billets.test.mjs scripts/rabais-archives.test.mjs scripts/vegetarien.test.mjs",
     "build": "node scripts/validate-billets.mjs && node scripts/copier-assets.mjs && astro build && node scripts/copier-assets.mjs && node scripts/generate-pdfs.mjs",
     "preview": "astro preview",
     "build:production": "PUBLICATION=production node scripts/validate-billets.mjs && node scripts/copier-assets.mjs && PUBLICATION=production astro build && node scripts/copier-assets.mjs && PUBLICATION=production node scripts/generate-pdfs.mjs"

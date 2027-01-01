@@ -3,8 +3,13 @@ import path from 'node:path';
 import { inclureApercu, inclureExemples } from './publication.mjs';
 import { meilleursDeals } from './economies.mjs';
 import { normaliserBillet } from './normaliser.mjs';
+import { appliquerRabaisSelonDate } from './rabais.mjs';
 
-const DOSSIER = path.join(process.cwd(), 'billets');
+function dossierBillets() {
+  return process.env.DOSSIER_BILLETS
+    ? path.resolve(process.env.DOSSIER_BILLETS)
+    : path.join(process.cwd(), 'billets');
+}
 
 async function lireDossier(dossier) {
   let fichiers = [];
@@ -26,13 +31,17 @@ async function lireDossier(dossier) {
 }
 
 export async function lireTousLesBilletsBruts() {
-  const billets = await lireDossier(DOSSIER);
-  if (!inclureApercu()) return billets;
+  const billets = await lireDossier(dossierBillets());
+  if (!inclureApercu() || process.env.DOSSIER_BILLETS) return billets;
+
   const vus = new Set(billets.map((billet) => billet.semaine || billet.date));
-  for (const billet of await lireDossier(path.join(process.cwd(), 'apercu', 'billets'))) {
-    const date = billet.semaine || billet.date;
-    if (vus.has(date)) continue;
-    billets.push(billet);
+  for (const dossier of ['exemples/billets', 'apercu/billets']) {
+    for (const billet of await lireDossier(path.join(process.cwd(), dossier))) {
+      const date = billet.semaine || billet.date;
+      if (vus.has(date)) continue;
+      vus.add(date);
+      billets.push(billet);
+    }
   }
   return billets;
 }
@@ -47,10 +56,10 @@ export async function lireBilletsPublies() {
 
 export function enrichirBillet(billet) {
   const normalise = normaliserBillet(billet);
-  return {
+  return appliquerRabaisSelonDate({
     ...normalise,
     meilleurs_deals: meilleursDeals(normalise.trouvailles),
-  };
+  });
 }
 
 export async function lireBillet(date) {
