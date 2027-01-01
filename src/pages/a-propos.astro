@@ -1,13 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import { EPICERIES } from '../lib/constants.mjs';
+import { lireBilletsPublies } from '../lib/billets.mjs';
+
+const billets = await lireBilletsPublies();
+const dernier = billets[0] ?? null;
 ---
 <Base titre="À propos de Paul" description="Qui est Paul, le cuisinier des Trouvailles." actif="apropos">
   <section class="section-tight">
     <div class="container">
       <div class="hero-grid">
         <article class="apropos-carte">
-          <span class="eyebrow"><span class="eyebrow-dot"></span>Le cuisinier du samedi</span>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Le cuisinier du jeudi</span>
           <h1 style="margin-top:8px;">Allô, moi c'est Paul</h1>
           <p>J'aime la cuisine simple, généreuse et pas compliquée. Celle qu'on fait un mardi soir après une grosse journée, et celle qui prend son temps un dimanche après-midi.</p>
           <p>Chaque semaine, je feuillette les circulaires d'IGA, de Maxi, de Super C et de Metro dans Lanaudière. Je repère les vrais bons spéciaux, puis je bâtis mes recettes autour d'eux. C'est comme ça que je fais rimer bien manger avec dépenser moins.</p>
@@ -18,8 +22,24 @@ import { EPICERIES } from '../lib/constants.mjs';
         </article>
         <aside class="paul-card" aria-label="Présentation de Paul">
           <div class="paul-top">
-            <img class="paul-avatar-lg" src="/avatar-paul.png" alt="Avatar de Paul, cuisinier" width="96" height="96" />
+            <img class="paul-avatar-lg" src="/avatar-paul.png" alt="Portrait de Paul, cuisinier" width="128" height="128" />
+            <div>
+              <div class="paul-greeting">Paul</div>
+              <p class="paul-role">Cuisinier des Trouvailles, recettes pour deux</p>
+            </div>
           </div>
+          <div class="paul-promise">
+            <strong>En bref</strong>
+            <ul class="paul-bref">
+              <li>Nouveau billet chaque jeudi à 10 h</li>
+              <li>Une douzaine de recettes pour deux par semaine</li>
+              <li>Rabais d'IGA, Maxi, Super C et Metro</li>
+              <li>Les archives restent consultables</li>
+            </ul>
+          </div>
+          {dernier && (
+            <a class="btn paul-card-btn" href={`/billets/${dernier.date}`}>Voir le dernier billet</a>
+          )}
           <div class="paul-stores">
             <div class="paul-stores-label">Épiceries suivies dans Lanaudière</div>
             <div class="store-tag-row">
