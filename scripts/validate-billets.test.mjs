@@ -197,6 +197,44 @@ test('échoue si la semaine n\'est pas un samedi', async () => {
   assert.match(resultat.erreurs.join('\n'), /samedi/);
 });
 
+test('accepte le dernier samedi, 2027-01-02', async () => {
+  const billet = billetValide({
+    semaine: '2027-01-02',
+    circulaires: { debut: '2026-12-31', fin: '2027-01-06' },
+  });
+  const resultat = await avecDossier(billet, '2027-01-02.json');
+  assert.equal(resultat.ok, true, resultat.erreurs.join('\n'));
+});
+
+test('accepte un jeudi à partir du 2027-01-07', async () => {
+  const billet = billetValide({
+    semaine: '2027-01-07',
+    circulaires: { debut: '2027-01-07', fin: '2027-01-13' },
+  });
+  const resultat = await avecDossier(billet, '2027-01-07.json');
+  assert.equal(resultat.ok, true, resultat.erreurs.join('\n'));
+});
+
+test('échoue si un samedi arrive après le 2027-01-02', async () => {
+  const billet = billetValide({
+    semaine: '2027-01-09',
+    circulaires: { debut: '2027-01-07', fin: '2027-01-13' },
+  });
+  const resultat = await avecDossier(billet, '2027-01-09.json');
+  assert.equal(resultat.ok, false);
+  assert.match(resultat.erreurs.join('\n'), /jeudi/);
+});
+
+test('échoue si un jeudi arrive avant le 2027-01-07', async () => {
+  const billet = billetValide({
+    semaine: '2026-12-31',
+    circulaires: { debut: '2026-12-31', fin: '2027-01-06' },
+  });
+  const resultat = await avecDossier(billet, '2026-12-31.json');
+  assert.equal(resultat.ok, false);
+  assert.match(resultat.erreurs.join('\n'), /samedi/);
+});
+
 test('échoue si le texte contient un téléphone', async () => {
   const billet = billetValide();
   billet.intro = 'EXEMPLE : 450-555-0199';

@@ -1,8 +1,8 @@
-# Publier le billet du samedi
+# Publier le billet de la semaine
 
-Ce guide est pour Paul. Chaque samedi matin, tu publies un billet en ajoutant le fichier du billet et les photos des recettes originales dans le dépôt `dthibaultqc/trouvailles-de-paul`, avec le connecteur GitHub du compte `dthibaultqc`.
+Ce guide est pour Paul. Tu publies un billet en ajoutant le fichier du billet et les photos des recettes originales dans le dépôt `dthibaultqc/trouvailles-de-paul`, avec le connecteur GitHub du compte `dthibaultqc`.
 
-Le premier vrai billet est prévu le samedi 2 janvier 2027, à 8 h, heure de l'Est. Tant qu'il n'est pas publié, le site reste en ligne avec la photo de Paul et le message d'attente. Les billets EXEMPLE du dossier `exemples/` ne sont pas publiés.
+Le samedi 2 janvier 2027, à 8 h, heure de l'Est, reste le dernier billet du samedi. À partir du jeudi 7 janvier 2027, le billet sort le jeudi à 10 h, parce que les spéciaux sortent le jeudi. Tant qu'aucun billet n'est publié, le site reste en ligne avec la photo de Paul et le message d'attente. Les billets EXEMPLE du dossier `exemples/` ne sont pas publiés.
 
 Le schéma JSON est dans [`schema/billet.schema.json`](schema/billet.schema.json). La validation réelle, plus stricte que le schéma, est faite par `npm run valider`.
 
@@ -12,7 +12,7 @@ Le schéma JSON est dans [`schema/billet.schema.json`](schema/billet.schema.json
 - Fichier obligatoire : `billets/AAAA-MM-JJ.json`
 - Photos des recettes originales : `assets/billets/AAAA-MM-JJ/<id>.jpg` ou `.webp`, dans la même pull request
 
-`AAAA-MM-JJ` est le samedi du billet. Le nom de la branche, le nom du fichier et le champ `semaine` doivent être identiques.
+`AAAA-MM-JJ` est la date du billet : un samedi jusqu'au 2027-01-02 inclus, puis un jeudi à partir du 2027-01-07. Le nom de la branche, le nom du fichier et le champ `semaine` doivent être identiques. Les billets archivés du samedi restent valides.
 
 N'ajoute rien d'autre. Si la pull request touche un autre fichier, elle **n'est jamais fusionnée automatiquement**.
 
@@ -20,7 +20,7 @@ N'ajoute rien d'autre. Si la pull request touche un autre fichier, elle **n'est 
 
 | Champ | Obligatoire | Rôle |
 | --- | --- | --- |
-| `semaine` | oui | Samedi du billet, `AAAA-MM-JJ` |
+| `semaine` | oui | Date du billet, `AAAA-MM-JJ` : samedi jusqu'au 2027-01-02 inclus, jeudi à partir du 2027-01-07 |
 | `titre` | oui | Titre du billet |
 | `intro` | oui | Mot d'intro au « je » |
 | `circulaires.debut` | oui | Jeudi d'ouverture des circulaires |
@@ -207,7 +207,8 @@ Les recettes en lien seulement n'ont pas de PDF de recette complète. Sous chaqu
 
 Erreurs fréquentes :
 
-- le samedi ne correspond pas au nom du fichier ;
+- la date du billet n'est pas un samedi jusqu'au 2027-01-02, ou un jeudi à partir du 2027-01-07 ;
+- la date ne correspond pas au nom du fichier ;
 - les circulaires ne vont pas du jeudi au mercredi ;
 - un prix régulier est plus bas que le prix spécial, ou l'unité change ;
 - une recette liée à une source contient des étapes ;
