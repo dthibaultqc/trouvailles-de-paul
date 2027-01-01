@@ -216,6 +216,9 @@ export async function validerDossier(dossier = DOSSIER) {
         } else slugs.set(id, nom);
 
         if (!recette?.titre) erreurs.push(erreur(nom, `${ctx} : titre manquant`));
+        if (recette?.vegetarien !== undefined && typeof recette.vegetarien !== 'boolean') {
+          erreurs.push(erreur(nom, `${ctx} : vegetarien doit être vrai ou faux`));
+        }
         if (!recette?.phrase && !recette?.description) {
           erreurs.push(erreur(nom, `${ctx} : phrase de Paul manquante`));
         }

@@ -6,6 +6,10 @@ export function inclureExemples() {
   return false;
 }
 
+export function inclureApercu() {
+  return process.env.VERCEL_ENV === 'preview' || process.env.APERCU === '1';
+}
+
 export function estProductionPublique() {
   return true;
 }
