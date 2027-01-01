@@ -1,11 +1,11 @@
 {
-  "semaine": "2027-01-02",
+  "semaine": "2027-01-07",
   "exemple": true,
   "titre": "EXEMPLE — Aperçu végétarien",
   "intro": "Ceci est un billet EXEMPLE, exclu de la production, pour montrer la feuille végétarienne.",
   "circulaires": {
-    "debut": "2026-12-31",
-    "fin": "2027-01-06"
+    "debut": "2027-01-07",
+    "fin": "2027-01-13"
   },
   "trouvailles": [
     {
