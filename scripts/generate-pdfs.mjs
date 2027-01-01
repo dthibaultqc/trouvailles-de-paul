@@ -6,10 +6,7 @@ import PDFDocument from 'pdfkit';
 import { lireBilletsPublies, formaterDateLongue } from '../src/lib/billets.mjs';
 import {
   economiesRecette,
-  listeEpicerieParMagasin,
-  meilleursRabaisParEpicerie,
   texteResumeSpecial,
-  totalEconomiesCirculaire,
   trouvaillesParEpicerie,
 } from '../src/lib/economies.mjs';
 import { formatArgent } from '../src/lib/argent.mjs';
@@ -346,7 +343,13 @@ async function pdfBillet(billet) {
   const validite = libelleValidite(billet);
   if (validite) paragraphe(doc, validite, { taille: 9, couleur: COULEURS.doux });
   doc.moveDown(0.3);
-  paragraphe(doc, billet.intro, { taille: 10 });
+  for (const paragrapheIntro of String(billet.intro ?? '')
+    .split(/\n\s*\n/)
+    .map((texte) => texte.trim())
+    .filter(Boolean)) {
+    paragraphe(doc, paragrapheIntro, { taille: 10 });
+    doc.moveDown(0.25);
+  }
 
   if (billet.rabais_visibles !== false) {
     titreSection(doc, 'Les trouvailles en spécial');
@@ -366,34 +369,6 @@ async function pdfBillet(billet) {
           paragraphe(doc, `Pourquoi j'aime : ${item.pourquoi_jaime}`, { italique: true, taille: 9 });
         }
         doc.moveDown(0.15);
-      }
-    }
-
-    const total = totalEconomiesCirculaire(billet.trouvailles);
-    if (total) {
-      titreSection(doc, 'Les économies de la semaine');
-      for (const item of meilleursRabaisParEpicerie(billet.trouvailles)) {
-        paragraphe(
-          doc,
-          `${item.trouvaille.epicerie} : ${item.trouvaille.produit} — ${item.trouvaille.prix} (rég. ${item.trouvaille.prix_regulier})`,
-          { taille: 9 },
-        );
-      }
-      paragraphe(
-        doc,
-        `Somme des écarts relevés : ${formatArgent(total.montant)} (${total.etiquette}).`,
-        { taille: 9 },
-      );
-    } else {
-      titreSection(doc, 'Mes trouvailles phares');
-      paragraphe(doc, "Aucun prix régulier n'était indiqué : aucun montant d'économie n'est affiché.", { taille: 9 });
-    }
-
-    titreSection(doc, "Liste d'épicerie, par magasin");
-    for (const groupe of listeEpicerieParMagasin(billet)) {
-      doc.font('Sans-Bold').fontSize(10).fillColor(COULEURS.encre).text(groupe.epicerie);
-      for (const article of groupe.articles) {
-        paragraphe(doc, `•  ${article.nom} — ${article.prix}  ·  ${article.recette}`, { taille: 8 });
       }
     }
   }

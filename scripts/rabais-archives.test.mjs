@@ -158,8 +158,23 @@ test('pages et PDF : billet courant avec rabais, billet archivé sans rabais', a
     const archives = await readFile(path.join(RACINE, 'dist/archives/index.html'), 'utf8');
 
     assert.match(courant, /2,99 \$\/lb/);
+    assert.match(courant, /5,49 \$\/lb/);
     assert.match(courant, /Mes trouvailles par épicerie/);
     assert.match(courant, /Super C/);
+    assert.match(courant, /Astuces anti-gaspillage/);
+    assert.match(courant, /Recettes de semaine/);
+    assert.doesNotMatch(courant, /Les économies de la semaine/);
+    assert.doesNotMatch(courant, /Mon panier de la semaine/);
+    assert.doesNotMatch(courant, /De la circulaire à l'assiette/);
+    assert.doesNotMatch(courant, /Liste d'épicerie, par magasin/);
+    const introCourant = courant.indexOf('Intro conservée');
+    const trouvaillesCourant = courant.indexOf('id="trouvailles"');
+    const recettesCourant = courant.indexOf('id="recettes-semaine"');
+    const occasionsCourant = courant.indexOf('id="occasions"');
+    const astucesCourant = courant.indexOf('id="antigaspi"');
+    assert.ok(introCourant < trouvaillesCourant);
+    assert.ok(trouvaillesCourant < recettesCourant);
+    assert.ok(occasionsCourant < astucesCourant);
     assert.doesNotMatch(archive, /2,99 \$\/lb/);
     assert.doesNotMatch(archive, /5,49 \$\/lb/);
     assert.doesNotMatch(archive, /Mes trouvailles par épicerie/);
@@ -186,6 +201,7 @@ test('pages et PDF : billet courant avec rabais, billet archivé sans rabais', a
     const pdfArchive = await textePdf(path.join(RACINE, 'dist/pdf/2026-12-26/archive-porc.pdf'));
     const pdfCourant = await textePdf(path.join(RACINE, 'dist/pdf/2027-01-02/courant-porc.pdf'));
     const pdfBilletArchive = await textePdf(path.join(RACINE, 'dist/pdf/billets/2026-12-26.pdf'));
+    const pdfBilletCourant = await textePdf(path.join(RACINE, 'dist/pdf/billets/2027-01-02.pdf'));
     assert.match(pdfCourant, /2,99/);
     assert.match(pdfCourant, /Super C/);
     assert.doesNotMatch(pdfArchive, /2,99/);
@@ -199,6 +215,12 @@ test('pages et PDF : billet courant avec rabais, billet archivé sans rabais', a
     assert.doesNotMatch(pdfBilletArchive, /trouvailles en spécial/);
     assert.match(pdfBilletArchive, /Intro conservée/);
     assert.match(pdfBilletArchive, /Filet de porc poêlé/);
+    assert.match(pdfBilletCourant, /trouvailles en spécial/);
+    assert.match(pdfBilletCourant, /2,99/);
+    assert.match(pdfBilletCourant, /5,49/);
+    assert.doesNotMatch(pdfBilletCourant, /économies de la semaine/);
+    assert.doesNotMatch(pdfBilletCourant, /Liste d'épicerie/);
+    assert.doesNotMatch(pdfBilletCourant, /panier de la semaine/);
   } finally {
     await rm(dossier, { recursive: true, force: true });
     await execFileAsync('npm', ['run', 'build'], { cwd: RACINE, timeout: 120000 });
