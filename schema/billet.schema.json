@@ -48,6 +48,7 @@
           "temps": { "type": "number" },
           "url": { "type": "string" },
           "original": { "type": "boolean" },
+          "vegetarien": { "type": "boolean", "description": "Optionnel. true affiche une feuille Végétarien à côté du titre." },
           "photo": { "type": "string", "description": "assets/billets/AAAA-MM-JJ/<id>.jpg ou .webp, obligatoire si original" },
           "reutilisation": { "type": "string" },
           "ingredients_en_special": {

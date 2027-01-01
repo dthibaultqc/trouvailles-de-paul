@@ -1,15 +1,15 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { inclureExemples } from './publication.mjs';
+import { inclureApercu, inclureExemples } from './publication.mjs';
 import { meilleursDeals } from './economies.mjs';
 import { normaliserBillet } from './normaliser.mjs';
 
 const DOSSIER = path.join(process.cwd(), 'billets');
 
-export async function lireTousLesBilletsBruts() {
+async function lireDossier(dossier) {
   let fichiers = [];
   try {
-    fichiers = (await readdir(DOSSIER)).filter((nom) => nom.endsWith('.json')).sort();
+    fichiers = (await readdir(dossier)).filter((nom) => nom.endsWith('.json')).sort();
   } catch (erreur) {
     if (erreur && erreur.code === 'ENOENT') return [];
     throw erreur;
@@ -17,7 +17,7 @@ export async function lireTousLesBilletsBruts() {
 
   const billets = [];
   for (const fichier of fichiers) {
-    const brut = await readFile(path.join(DOSSIER, fichier), 'utf8');
+    const brut = await readFile(path.join(dossier, fichier), 'utf8');
     const billet = JSON.parse(brut);
     billet._fichier = fichier;
     billets.push(billet);
@@ -25,9 +25,21 @@ export async function lireTousLesBilletsBruts() {
   return billets;
 }
 
+export async function lireTousLesBilletsBruts() {
+  const billets = await lireDossier(DOSSIER);
+  if (!inclureApercu()) return billets;
+  const vus = new Set(billets.map((billet) => billet.semaine || billet.date));
+  for (const billet of await lireDossier(path.join(process.cwd(), 'apercu', 'billets'))) {
+    const date = billet.semaine || billet.date;
+    if (vus.has(date)) continue;
+    billets.push(billet);
+  }
+  return billets;
+}
+
 export async function lireBilletsPublies() {
   const tous = await lireTousLesBilletsBruts();
-  const visibles = inclureExemples() ? tous : tous.filter((billet) => !billet.exemple);
+  const visibles = inclureExemples() || inclureApercu() ? tous : tous.filter((billet) => !billet.exemple);
   return visibles
     .map(enrichirBillet)
     .sort((a, b) => (a.date < b.date ? 1 : -1));

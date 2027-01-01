@@ -93,6 +93,42 @@ function assurerPlace(doc, hauteur) {
   if (doc.y + hauteur > doc.page.height - 56) doc.addPage();
 }
 
+function dessinerFeuille(doc, x, y) {
+  doc.save();
+  doc.fillColor('#2F7D4A');
+  doc.moveTo(x + 3, y + 10)
+    .quadraticCurveTo(x, y + 5, x + 4, y + 1)
+    .quadraticCurveTo(x + 12, y + 1, x + 11, y + 7)
+    .quadraticCurveTo(x + 8, y + 12, x + 3, y + 10)
+    .fill();
+  doc.strokeColor('#133A2A').lineWidth(0.7)
+    .moveTo(x + 4, y + 9)
+    .lineTo(x + 9, y + 3)
+    .stroke();
+  doc.restore();
+}
+
+function ecrireTitreRecette(doc, recette, options = {}) {
+  const taille = options.taille ?? 11;
+  const police = options.police ?? 'Sans-Bold';
+  doc.font(police).fontSize(taille).fillColor(options.couleur ?? COULEURS.encre);
+  if (recette.vegetarien !== true) {
+    doc.text(recette.titre, { width: doc.page.width - 96 });
+    return;
+  }
+  const largeurTitre = Math.min(doc.widthOfString(recette.titre), doc.page.width - 180);
+  const y = doc.y;
+  doc.text(recette.titre, 48, y, { width: doc.page.width - 180 });
+  const feuilleX = 48 + largeurTitre + 6;
+  const feuilleY = y + 1;
+  dessinerFeuille(doc, feuilleX, feuilleY);
+  doc.font('Sans').fontSize(8).fillColor(COULEURS.sapin).text('Végétarien', feuilleX + 16, y + 2, {
+    lineBreak: false,
+  });
+  doc.x = 48;
+  doc.y = Math.max(doc.y, y + taille + 4);
+}
+
 function titreSection(doc, texte) {
   assurerPlace(doc, 28);
   doc.moveDown(0.4);
@@ -144,7 +180,7 @@ function ecrireCarte(doc, recette) {
   const badges = [libelleType(recette.type), `${recette.temps} min`, 'Pour 2'];
   if (recette.complete) badges.push('Recette de Paul');
   if (recette.exemple) badges.push('EXEMPLE');
-  paragraphe(doc, recette.titre, { gras: true, taille: 11 });
+  ecrireTitreRecette(doc, recette, { taille: 11 });
   paragraphe(doc, badges.join('  ·  '), { taille: 8, couleur: COULEURS.doux });
   paragraphe(doc, recette.phrase, { italique: true, taille: 9 });
   for (const item of recette.ingredients_en_special ?? []) {
@@ -162,7 +198,10 @@ function ecrireCarte(doc, recette) {
 
 function ecrireOriginale(doc, recette) {
   assurerPlace(doc, 60);
-  titreSection(doc, recette.titre);
+  assurerPlace(doc, 28);
+  doc.moveDown(0.4);
+  ecrireTitreRecette(doc, recette, { taille: 13, police: 'Serif-Bold', couleur: COULEURS.sapin });
+  doc.moveDown(0.25);
   paragraphe(doc, 'Recette de Paul', { gras: true, taille: 9, couleur: COULEURS.sapin });
   paragraphe(doc, recette.phrase, { italique: true, taille: 9 });
   const resume = texteResumeSpecial(recette);
@@ -262,7 +301,7 @@ async function pdfRecette(recette, billet) {
   paragraphe(doc, LEGENDE_PHOTO, { taille: 8, couleur: COULEURS.doux });
   doc.moveDown(0.3);
 
-  doc.font('Serif-Bold').fontSize(16).fillColor(COULEURS.encre).text(recette.titre);
+  ecrireTitreRecette(doc, recette, { taille: 16, police: 'Serif-Bold' });
   paragraphe(doc, `Recette de Paul  ·  ${recette.temps} min  ·  Pour 2`, { taille: 10, couleur: COULEURS.doux });
   doc.moveDown(0.2);
   paragraphe(doc, `Note de Paul : ${recette.phrase}`, { italique: true, taille: 10 });

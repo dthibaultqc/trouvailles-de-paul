@@ -1,0 +1,130 @@
+{
+  "semaine": "2027-01-02",
+  "exemple": true,
+  "titre": "EXEMPLE — Aperçu végétarien",
+  "intro": "Ceci est un billet EXEMPLE, exclu de la production, pour montrer la feuille végétarienne.",
+  "circulaires": {
+    "debut": "2026-12-31",
+    "fin": "2027-01-06"
+  },
+  "trouvailles": [
+    {
+      "id": "iga-poulet-entier",
+      "magasin": "IGA",
+      "produit": "Poulet entier",
+      "prix": "9,99 $",
+      "prix_regulier": "13,99 $",
+      "format": "environ 1,5 kg",
+      "pourquoi_jaime": "Un poulet, deux soupers, et la carcasse pour un bouillon."
+    },
+    {
+      "id": "maxi-poulet-entier",
+      "magasin": "Maxi",
+      "produit": "Poulet entier",
+      "prix": "11,49 $",
+      "format": "environ 1,5 kg"
+    }
+  ],
+  "recettes": [
+    {
+      "id": "apercu-soupe-lentilles",
+      "titre": "EXEMPLE — Soupe de lentilles et carottes",
+      "phrase": "Les lentilles n’ont pas besoin de tremper, et le bol tient au corps.",
+      "type": "semaine",
+      "temps": 30,
+      "ingredients_en_special": [
+        {
+          "item": "lentilles vertes",
+          "magasin": "Maxi",
+          "prix": "2,49 $"
+        }
+      ],
+      "reutilisation": "Je congèle une portion pour un soir encore plus pressé.",
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "3/4 tasse",
+          "nom": "lentilles vertes",
+          "special": {
+            "magasin": "Maxi",
+            "prix": "2,49 $"
+          }
+        },
+        {
+          "quantite": "3",
+          "nom": "carottes"
+        },
+        {
+          "quantite": "1",
+          "nom": "oignon"
+        },
+        {
+          "quantite": "3 tasses",
+          "nom": "bouillon ou eau"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        }
+      ],
+      "etapes": [
+        "Je fais revenir l’oignon et les carottes dans l’huile.",
+        "J’ajoute les lentilles rincées et le bouillon.",
+        "Je laisse mijoter 22 minutes, puis je sale."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-soupe-lentilles.jpg",
+      "vegetarien": true
+    },
+    {
+      "id": "apercu-poulet-poivrons",
+      "titre": "EXEMPLE — Poêlée de poulet aux poivrons",
+      "phrase": "Les hauts de cuisse restent juteux même un soir pressé.",
+      "type": "semaine",
+      "temps": 30,
+      "ingredients_en_special": [
+        {
+          "item": "poulet entier",
+          "magasin": "IGA",
+          "prix": "9,99 $",
+          "prix_regulier": "13,99 $"
+        }
+      ],
+      "reutilisation": "Je garde les restes pour un wrap le midi.",
+      "original": true,
+      "ingredients": [
+        {
+          "quantite": "1/2",
+          "nom": "poulet entier",
+          "special": {
+            "magasin": "IGA",
+            "prix": "9,99 $",
+            "prix_regulier": "13,99 $"
+          }
+        },
+        {
+          "quantite": "2",
+          "nom": "poivrons"
+        },
+        {
+          "quantite": "1",
+          "nom": "petit oignon"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "Je désosse la moitié du poulet et je coupe la chair en lanières.",
+        "Je fais dorer le poulet 6 minutes dans l’huile.",
+        "J’ajoute l’oignon et les poivrons, puis je poursuis 8 minutes.",
+        "Je sale, je poivre, et je sers."
+      ],
+      "photo": "assets/billets/2026-12-26/exemple-poulet-poivrons.jpg"
+    }
+  ]
+}
