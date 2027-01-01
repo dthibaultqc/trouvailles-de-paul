@@ -67,22 +67,24 @@ test('un titre de recette qui commence par 🌿 reste accepté', async () => {
   assert.equal(resultat.ok, true, resultat.erreurs.join('\n'));
 });
 
-test('la feuille apparaît sur le billet, la recette et le PDF d’aperçu', async () => {
+test('la pastille Végé apparaît sur le billet, la recette et le PDF d’aperçu', async () => {
   const env = { ...process.env, APERCU: '1', VERCEL_ENV: '' };
   await execFileAsync('npm', ['run', 'build'], { cwd: process.cwd(), env, timeout: 120000 });
   const billetHtml = await readFile('dist/billets/2027-01-02/index.html', 'utf8');
   const recetteHtml = await readFile('dist/recettes/apercu-soupe-lentilles/index.html', 'utf8');
   const autreHtml = await readFile('dist/recettes/apercu-poulet-poivrons/index.html', 'utf8');
   assert.match(billetHtml, /aria-label="Végétarien"/);
+  assert.match(billetHtml, />Végé</);
   assert.match(billetHtml, /EXEMPLE — Soupe de lentilles et carottes/);
   assert.match(recetteHtml, /aria-label="Végétarien"/);
   assert.match(recetteHtml, /title="Végétarien"/);
+  assert.match(recetteHtml, />Végé</);
   assert.doesNotMatch(autreHtml, /aria-label="Végétarien"/);
 
   const { stdout } = await execFileAsync('pdftotext', ['-layout', 'dist/pdf/2027-01-02/apercu-soupe-lentilles.pdf', '-']);
-  assert.match(stdout, /Végétarien/);
+  assert.match(stdout, /Végé/);
   const autrePdf = await execFileAsync('pdftotext', ['-layout', 'dist/pdf/2027-01-02/apercu-poulet-poivrons.pdf', '-']);
-  assert.doesNotMatch(autrePdf.stdout, /Végétarien/);
+  assert.doesNotMatch(autrePdf.stdout, /Végé/);
 
   await execFileAsync('pdftoppm', ['-png', '-r', '120', '-f', '1', '-l', '1', 'dist/pdf/2027-01-02/apercu-soupe-lentilles.pdf', '/tmp/feuille-vegetarienne']);
   const image = await readFile('/tmp/feuille-vegetarienne-1.png');

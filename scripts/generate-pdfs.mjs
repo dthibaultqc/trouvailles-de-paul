@@ -93,19 +93,32 @@ function assurerPlace(doc, hauteur) {
   if (doc.y + hauteur > doc.page.height - 56) doc.addPage();
 }
 
-function dessinerFeuille(doc, x, y) {
+function dessinerFeuilleBlanche(doc, x, y, taille) {
+  const s = taille / 12;
   doc.save();
-  doc.fillColor('#2F7D4A');
-  doc.moveTo(x + 3, y + 10)
-    .quadraticCurveTo(x, y + 5, x + 4, y + 1)
-    .quadraticCurveTo(x + 12, y + 1, x + 11, y + 7)
-    .quadraticCurveTo(x + 8, y + 12, x + 3, y + 10)
+  doc.fillColor('#FFFFFF');
+  doc.moveTo(x + 3 * s, y + 10 * s)
+    .quadraticCurveTo(x, y + 5 * s, x + 4 * s, y + 1 * s)
+    .quadraticCurveTo(x + 12 * s, y + 1 * s, x + 11 * s, y + 7 * s)
+    .quadraticCurveTo(x + 8 * s, y + 12 * s, x + 3 * s, y + 10 * s)
     .fill();
-  doc.strokeColor('#133A2A').lineWidth(0.7)
-    .moveTo(x + 4, y + 9)
-    .lineTo(x + 9, y + 3)
-    .stroke();
   doc.restore();
+}
+
+function dessinerPastilleVege(doc, x, y, hauteur) {
+  const texte = 'Végé';
+  doc.font('Sans-Bold').fontSize(Math.max(9, hauteur - 4));
+  const largeurTexte = doc.widthOfString(texte);
+  const largeur = 8 + hauteur - 2 + 4 + largeurTexte + 8;
+  doc.save();
+  doc.roundedRect(x, y, largeur, hauteur, hauteur / 2).fill('#128A3C');
+  dessinerFeuilleBlanche(doc, x + 6, y + 2, hauteur - 4);
+  doc.fillColor('#FFFFFF').font('Sans-Bold').fontSize(Math.max(9, hauteur - 5));
+  doc.text(texte, x + hauteur + 4, y + (hauteur - Math.max(9, hauteur - 5)) / 2 - 0.5, {
+    lineBreak: false,
+  });
+  doc.restore();
+  return largeur;
 }
 
 function ecrireTitreRecette(doc, recette, options = {}) {
@@ -116,17 +129,17 @@ function ecrireTitreRecette(doc, recette, options = {}) {
     doc.text(recette.titre, { width: doc.page.width - 96 });
     return;
   }
-  const largeurTitre = Math.min(doc.widthOfString(recette.titre), doc.page.width - 180);
+  const hauteurPastille = Math.max(14, taille + 2);
+  doc.font('Sans-Bold').fontSize(Math.max(9, hauteurPastille - 4));
+  const largeurPastille = 8 + hauteurPastille - 2 + 4 + doc.widthOfString('Végé') + 8;
+  doc.font(police).fontSize(taille).fillColor(options.couleur ?? COULEURS.encre);
   const y = doc.y;
-  doc.text(recette.titre, 48, y, { width: doc.page.width - 180 });
-  const feuilleX = 48 + largeurTitre + 6;
-  const feuilleY = y + 1;
-  dessinerFeuille(doc, feuilleX, feuilleY);
-  doc.font('Sans').fontSize(8).fillColor(COULEURS.sapin).text('Végétarien', feuilleX + 16, y + 2, {
-    lineBreak: false,
-  });
+  const largeurTitreMax = doc.page.width - 96 - largeurPastille - 8;
+  doc.text(recette.titre, 48, y, { width: largeurTitreMax });
+  const finTitre = Math.min(doc.widthOfString(recette.titre), largeurTitreMax);
+  dessinerPastilleVege(doc, 48 + finTitre + 8, y - 1, hauteurPastille);
   doc.x = 48;
-  doc.y = Math.max(doc.y, y + taille + 4);
+  doc.y = Math.max(doc.y, y + Math.max(taille, hauteurPastille) + 4);
 }
 
 function titreSection(doc, texte) {
