@@ -100,6 +100,7 @@ export function normaliserRecette(recette, dateBillet, exemple) {
     photo: texte(recette.photo) || null,
     date_billet: dateBillet,
     exemple: Boolean(exemple),
+    vegetarien: recette?.vegetarien === true,
     portions: 2,
   };
 }

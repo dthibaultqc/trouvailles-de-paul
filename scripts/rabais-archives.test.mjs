@@ -35,6 +35,7 @@ function billetSemaine({ semaine, debut, fin, id }) {
         temps: 25,
         original: true,
         photo: null,
+        vegetarien: true,
         ingredients_en_special: [
           { item: 'filet de porc', magasin: 'Super C', prix: '2,99 $/lb', prix_regulier: '5,49 $/lb' },
         ],
@@ -176,6 +177,8 @@ test('pages et PDF : billet courant avec rabais, billet archivé sans rabais', a
     assert.match(recetteArchive, /Poêler le porc/);
     assert.match(recetteArchive, /Télécharger en PDF/);
     assert.match(recetteArchive, /\/pdf\/2026-12-26\/archive-porc\.pdf/);
+    assert.match(recetteArchive, /aria-label="Végétarien"/);
+    assert.match(archive, /aria-label="Végétarien"/);
 
     assert.match(archives, /\/pdf\/2026-12-26\/archive-porc\.pdf/);
     assert.match(archives, /Télécharger en PDF/);
@@ -191,6 +194,7 @@ test('pages et PDF : billet courant avec rabais, billet archivé sans rabais', a
     assert.doesNotMatch(pdfArchive, /en spécial/);
     assert.match(pdfArchive, /filet de porc/);
     assert.match(pdfArchive, /Poêler le porc/);
+    assert.match(pdfArchive, /Végé/);
     assert.doesNotMatch(pdfBilletArchive, /2,99/);
     assert.doesNotMatch(pdfBilletArchive, /trouvailles en spécial/);
     assert.match(pdfBilletArchive, /Intro conservée/);

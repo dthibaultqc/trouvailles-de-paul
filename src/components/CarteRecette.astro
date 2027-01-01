@@ -1,5 +1,6 @@
 ---
 import { libelleType } from '../lib/normaliser.mjs';
+import FeuilleVegetarienne from './FeuilleVegetarienne.astro';
 
 const { recette } = Astro.props;
 const type = recette.type;
@@ -18,7 +19,7 @@ const type = recette.type;
       {recette.complete && <span class="badge-paul">Recette de Paul</span>}
       {recette.exemple && <span class="badge-exemple">EXEMPLE</span>}
     </div>
-    <h3 style="margin-top:12px;">{recette.titre}</h3>
+    <h3 style="margin-top:12px;">{recette.titre}<FeuilleVegetarienne visible={recette.vegetarien} /></h3>
     <p class="recipe-desc">{recette.phrase}</p>
     {recette.ingredients_en_special?.length > 0 && (
       <div class="recipe-ingredients" style="margin-top:14px;">

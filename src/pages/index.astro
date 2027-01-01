@@ -35,18 +35,18 @@ const deals = new Set(semaine?.meilleurs_deals ?? []);
       </picture>
     </div>
     <div class="hero-paul-texte">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Chaque samedi à 8 h</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Chaque jeudi à 10 h</p>
       <h1>{NOM_BLOGUE}</h1>
       <p class="hero-paul-slogan">{SLOGAN}</p>
-      <p class="hero-paul-accueil">Allô, moi c'est Paul. Chaque samedi, je fouille les circulaires de Lanaudière et je te propose des recettes pour deux, avec les vrais rabais de la semaine.</p>
+      <p class="hero-paul-accueil">Allô, moi c'est Paul. Chaque jeudi, je fouille les circulaires de Lanaudière et je te propose des recettes pour deux, avec les vrais rabais de la semaine.</p>
       {!semaine && (
-        <p class="hero-paul-accueil">Mon premier billet arrive samedi 2 janvier à 8 h. Je prépare mes trouvailles, et je te les raconte dès samedi matin.</p>
+        <p class="hero-paul-accueil">Mon prochain billet arrive jeudi à 10 h. Je prépare mes trouvailles, et je te les raconte dès jeudi matin.</p>
       )}
       <div class="hero-actions">
         {semaine ? (
           <a class="btn btn-primary" href={`/billets/${semaine.date}`}>Voir le billet de la semaine</a>
         ) : (
-          <a class="btn btn-primary" href="/a-propos">En attendant samedi</a>
+          <a class="btn btn-primary" href="/a-propos">En attendant jeudi</a>
         )}
         <a class="btn btn-outline" href="/archives">Fouiller les archives</a>
       </div>

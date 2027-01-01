@@ -1,0 +1,1557 @@
+{
+  "semaine": "2027-01-02",
+  "titre": "Fraises, porc haché et rôti français en spécial, et cinq repas végétariens pour commencer l'année",
+  "intro": "Bonne année à tous ! J'ai fait le tour des circulaires des épiceries de Lanaudière, valides du 31 décembre au 6 janvier, et j'y ai trouvé de belles aubaines : les fraises, le porc haché, le rôti français et les filets de truite, entre autres. Petite nouvelle : dorénavant, mes trouvailles et mes recettes sortent le jeudi à 10 h, dès le 7 janvier, parce que les spéciaux arrivent le jeudi. Et à partir de cette semaine, j'ajoute chaque semaine cinq repas végétariens complets, marqués d'une petite feuille verte 🌿. Bonne lecture et bonne cuisine pour deux !",
+  "circulaires": {
+    "debut": "2026-12-31",
+    "fin": "2027-01-06"
+  },
+  "trouvailles": [
+    {
+      "id": "iga-fraises",
+      "magasin": "IGA",
+      "produit": "Fraises",
+      "prix": "2,99 $",
+      "prix_regulier": "7,99 $",
+      "format": "454 g",
+      "pourquoi_jaime": "Avec la carte Scène+. Un beau dessert d'hiver, ou une salsa fruitée."
+    },
+    {
+      "id": "metro-roti-francais",
+      "magasin": "Metro",
+      "produit": "Rôti français (intérieur de ronde)",
+      "prix": "5,99 $/lb",
+      "prix_regulier": "13,69 $/lb",
+      "format": "au poids",
+      "pourquoi_jaime": "Plus de la moitié de rabais : parfait pour un mijoté du dimanche."
+    },
+    {
+      "id": "superc-fraises",
+      "magasin": "Super C",
+      "produit": "Fraises",
+      "prix": "2,98 $",
+      "format": "454 g",
+      "pourquoi_jaime": "La circulaire indique 57 % de rabais (rég. 6,99 $)."
+    },
+    {
+      "id": "metro-poires-anjou",
+      "magasin": "Metro",
+      "produit": "Poires Anjou",
+      "prix": "2,69 $/lb",
+      "prix_regulier": "5,91 $/lb",
+      "pourquoi_jaime": "Pour une salade, un dessert ou une collation."
+    },
+    {
+      "id": "iga-concombre",
+      "magasin": "IGA",
+      "produit": "Concombre sans pépins",
+      "prix": "1,29 $",
+      "prix_regulier": "2,99 $",
+      "pourquoi_jaime": "Croquant dans les salades et les bols."
+    },
+    {
+      "id": "iga-pate-st-hubert",
+      "magasin": "IGA",
+      "produit": "Pâté surgelé St-Hubert",
+      "prix": "6,99 $",
+      "prix_regulier": "14,99 $",
+      "format": "675 à 825 g",
+      "pourquoi_jaime": "Avec la carte Scène+. Un souper de dépannage tout trouvé."
+    },
+    {
+      "id": "superc-saucisses-lafleur",
+      "magasin": "Super C",
+      "produit": "Saucisses fumées Lafleur",
+      "prix": "2,99 $",
+      "format": "375 à 450 g",
+      "pourquoi_jaime": "La circulaire indique 52 % de rabais (rég. 6,99 $)."
+    },
+    {
+      "id": "metro-brocoli",
+      "magasin": "Metro",
+      "produit": "Brocoli",
+      "prix": "2,44 $",
+      "prix_regulier": "4,99 $",
+      "pourquoi_jaime": "Le légume passe-partout de la semaine."
+    },
+    {
+      "id": "metro-bleuets",
+      "magasin": "Metro",
+      "produit": "Bleuets",
+      "prix": "2,44 $",
+      "prix_regulier": "4,99 $",
+      "format": "170 g"
+    },
+    {
+      "id": "superc-carottes-oignons",
+      "magasin": "Super C",
+      "produit": "Carottes ou oignons",
+      "prix": "1,48 $",
+      "prix_regulier": "2,99 $",
+      "format": "sac de 3 lb",
+      "pourquoi_jaime": "La base de presque tous mes mijotés."
+    },
+    {
+      "id": "metro-crevettes",
+      "magasin": "Metro",
+      "produit": "Crevettes blanches du Pacifique Irrésistible",
+      "prix": "5,99 $",
+      "prix_regulier": "11,99 $",
+      "format": "340 g, surgelées",
+      "pourquoi_jaime": "Moitié prix pour un souper de fruits de mer."
+    },
+    {
+      "id": "superc-porc-hache",
+      "magasin": "Super C",
+      "produit": "Porc haché extra-maigre",
+      "prix": "2,95 $/lb",
+      "prix_regulier": "5,49 $/lb",
+      "format": "format écono",
+      "pourquoi_jaime": "Moitié prix, idéal pour un sauté rapide."
+    },
+    {
+      "id": "maxi-framboises",
+      "magasin": "Maxi",
+      "produit": "Framboises",
+      "prix": "1,99 $",
+      "prix_regulier": "3,88 $",
+      "format": "170 g"
+    },
+    {
+      "id": "iga-oeufs",
+      "magasin": "IGA",
+      "produit": "Œufs blancs, calibre gros",
+      "prix": "3,97 $",
+      "prix_regulier": "6,99 $",
+      "format": "12 œufs",
+      "pourquoi_jaime": "Pour les déjeuners, le riz frit et la pâtisserie."
+    },
+    {
+      "id": "iga-pommes",
+      "magasin": "IGA",
+      "produit": "Pommes Cortland, Empire, McIntosh ou Spartan Compliments",
+      "prix": "3,99 $",
+      "prix_regulier": "6,99 $",
+      "format": "1,81 kg"
+    },
+    {
+      "id": "iga-yogourt-liberte",
+      "magasin": "IGA",
+      "produit": "Yogourt Liberté Méditerranée",
+      "prix": "2,99 $",
+      "prix_regulier": "5,79 $",
+      "format": "500 g"
+    },
+    {
+      "id": "metro-jambon-caprice",
+      "magasin": "Metro",
+      "produit": "Jambon fumé P'tit Caprice Lafleur",
+      "prix": "8,99 $",
+      "prix_regulier": "15,49 $",
+      "format": "550 g",
+      "pourquoi_jaime": "Il en reste pour les sandwichs et les omelettes."
+    },
+    {
+      "id": "iga-huile-olive",
+      "magasin": "IGA",
+      "produit": "Huile d'olive Bertolli",
+      "prix": "10,99 $",
+      "prix_regulier": "18,99 $",
+      "format": "1 L",
+      "pourquoi_jaime": "Le moment de refaire le garde-manger."
+    },
+    {
+      "id": "metro-truite",
+      "magasin": "Metro",
+      "produit": "Filets de truite",
+      "prix": "8,99 $/lb",
+      "prix_regulier": "14,99 $/lb",
+      "format": "surgelés ou décongelés, format économique"
+    },
+    {
+      "id": "metro-surlonge",
+      "magasin": "Metro",
+      "produit": "Bifteck de haut de surlonge désossé sans culotte AAA Platinum Plus",
+      "prix": "14,99 $/lb",
+      "prix_regulier": "23,99 $/lb",
+      "pourquoi_jaime": "Une belle coupe pour un souper spécial."
+    },
+    {
+      "id": "maxi-poulet-flamingo",
+      "magasin": "Maxi",
+      "produit": "Languettes, pépites, burgers, lanières ou popcorn de poulet Flamingo",
+      "prix": "6,95 $",
+      "prix_regulier": "12,49 $",
+      "format": "surgelés"
+    },
+    {
+      "id": "maxi-chou",
+      "magasin": "Maxi",
+      "produit": "Chou vert ou rouge",
+      "prix": "0,47 $/lb",
+      "prix_regulier": "0,75 $/lb",
+      "format": "produit du Québec",
+      "pourquoi_jaime": "Presque donné, et il se garde longtemps."
+    },
+    {
+      "id": "maxi-barilla",
+      "magasin": "Maxi",
+      "produit": "Pâtes Barilla",
+      "prix": "1,69 $",
+      "prix_regulier": "2,50 $",
+      "format": "340/410 g"
+    },
+    {
+      "id": "superc-lait-coco",
+      "magasin": "Super C",
+      "produit": "Lait de coco Lucky Koi",
+      "prix": "0,99 $",
+      "format": "400 ml",
+      "pourquoi_jaime": "La circulaire indique rég. 1,48 $."
+    },
+    {
+      "id": "iga-saumon-coho",
+      "magasin": "IGA",
+      "produit": "Filets de saumon coho",
+      "prix": "8,99 $/lb",
+      "format": "surgelés ou décongelés"
+    },
+    {
+      "id": "iga-jarrets-porc",
+      "magasin": "IGA",
+      "produit": "Jarrets de porc frais (osso buco)",
+      "prix": "3,99 $/lb",
+      "format": "format familial"
+    },
+    {
+      "id": "iga-veau-hache",
+      "magasin": "IGA",
+      "produit": "Veau haché maigre",
+      "prix": "4,99 $/lb",
+      "pourquoi_jaime": "Des boulettes tendres à petit prix."
+    },
+    {
+      "id": "metro-osso-buco-veau",
+      "magasin": "Metro",
+      "produit": "Osso buco de veau de lait",
+      "prix": "11,99 $/lb",
+      "prix_regulier": "16,99 $/lb",
+      "format": "surgelé ou décongelé"
+    },
+    {
+      "id": "maxi-brocoli",
+      "magasin": "Maxi",
+      "produit": "Couronne de brocoli",
+      "prix": "1,44 $"
+    },
+    {
+      "id": "maxi-tofu",
+      "magasin": "Maxi",
+      "produit": "Tofu nature ou fines herbes Unisoya",
+      "prix": "2,88 $",
+      "format": "454 g",
+      "pourquoi_jaime": "Une bonne base pour les repas végétariens."
+    },
+    {
+      "id": "superc-champignons",
+      "magasin": "Super C",
+      "produit": "Champignons blancs",
+      "prix": "1,47 $",
+      "format": "227 g",
+      "pourquoi_jaime": "La circulaire indique 41 % de rabais."
+    },
+    {
+      "id": "metro-filets-porc",
+      "magasin": "Metro",
+      "produit": "Filets de porc frais",
+      "prix": "5,99 $/lb",
+      "prix_regulier": "7,69 $/lb",
+      "format": "format écono"
+    }
+  ],
+  "recettes": [
+    {
+      "id": "porc-hache-chou-gingembre",
+      "titre": "Porc haché sauté au chou, gingembre et sésame",
+      "phrase": "Je fais revenir le porc bien doré, j'ajoute le chou croquant et une sauce gingembre-soya : un souper express qui goûte le restaurant.",
+      "type": "semaine",
+      "temps": 25,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/porc-hache-chou-gingembre.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Porc haché extra-maigre",
+          "magasin": "Super C",
+          "prix": "2,95 $/lb",
+          "prix_regulier": "5,49 $/lb"
+        },
+        {
+          "item": "Chou vert ou rouge",
+          "magasin": "Maxi",
+          "prix": "0,47 $/lb",
+          "prix_regulier": "0,75 $/lb"
+        },
+        {
+          "item": "Carottes ou oignons (sac de 3 lb)",
+          "magasin": "Super C",
+          "prix": "1,48 $",
+          "prix_regulier": "2,99 $"
+        }
+      ],
+      "reutilisation": "Le reste de chou devient une salade croquante le lendemain, et les carottes du sac serviront au rôti braisé.",
+      "ingredients": [
+        {
+          "quantite": "400 g",
+          "nom": "porc haché extra-maigre"
+        },
+        {
+          "quantite": "4 tasses",
+          "nom": "chou vert émincé"
+        },
+        {
+          "quantite": "1",
+          "nom": "carotte, coupée en julienne"
+        },
+        {
+          "quantite": "3",
+          "nom": "oignons verts, émincés"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "gingembre frais râpé"
+        },
+        {
+          "quantite": "2",
+          "nom": "gousses d'ail hachées"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "sauce soya"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "miel"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "huile de sésame"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile neutre"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "graines de sésame"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "riz jasmin"
+        }
+      ],
+      "etapes": [
+        "1. Je rince le riz, puis je le cuis avec 1 1/4 tasse d'eau : je porte à ébullition, je couvre et je laisse mijoter à feu doux 12 minutes. Je le laisse reposer 5 minutes à couvert avant de l'égrainer.",
+        "2. Pendant ce temps, je retire les feuilles abîmées du chou, je le rince et je l'émince finement. Je pèle la carotte et je la taille en julienne. J'émince les oignons verts, je râpe le gingembre et je hache l'ail.",
+        "3. Dans un petit bol, je mélange la sauce soya, le miel et l'huile de sésame.",
+        "4. Je chauffe l'huile neutre dans une grande poêle à feu moyen-vif. J'y émiette le porc et je le fais cuire 6 à 7 minutes en le défaisant, jusqu'à ce qu'il soit bien doré et qu'il atteigne 160 °F à cœur, sans aucune trace de rose.",
+        "5. J'ajoute l'ail et le gingembre et je remue 30 secondes, juste le temps qu'ils embaument.",
+        "6. J'ajoute le chou et la carotte, je monte à feu vif et je fais sauter 3 à 4 minutes : les légumes doivent être tendres mais encore croquants.",
+        "7. Je verse la sauce, je mélange bien pendant 1 minute pour enrober le tout, puis je retire du feu.",
+        "8. Je sers sur le riz, garni d'oignons verts et de graines de sésame."
+      ]
+    },
+    {
+      "id": "truite-citron-brocoli",
+      "titre": "Filets de truite poêlés, beurre au citron et brocoli",
+      "phrase": "La peau de la truite devient croustillante dans la poêle, puis je la nappe d'un beurre citronné : simple, frais et prêt en moins de 30 minutes.",
+      "type": "semaine",
+      "temps": 25,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/truite-citron-brocoli.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Filets de truite",
+          "magasin": "Metro",
+          "prix": "8,99 $/lb",
+          "prix_regulier": "14,99 $/lb"
+        },
+        {
+          "item": "Brocoli",
+          "magasin": "Metro",
+          "prix": "2,44 $",
+          "prix_regulier": "4,99 $"
+        }
+      ],
+      "reutilisation": "Le reste de brocoli se glisse dans une omelette ou des pâtes le lendemain.",
+      "ingredients": [
+        {
+          "quantite": "2",
+          "nom": "filets de truite (environ 300 g), décongelés au réfrigérateur si surgelés"
+        },
+        {
+          "quantite": "1",
+          "nom": "couronne de brocoli, en bouquets"
+        },
+        {
+          "quantite": "300 g",
+          "nom": "petites pommes de terre"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "beurre"
+        },
+        {
+          "quantite": "1",
+          "nom": "citron"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "persil frais haché"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je coupe les pommes de terre en deux, je les mets dans une casserole d'eau froide salée, je porte à ébullition et je les cuis 12 à 15 minutes, jusqu'à ce qu'elles soient tendres à la fourchette. Je les égoutte.",
+        "2. Je coupe le brocoli en bouquets, je le rince, puis je le fais cuire à la vapeur 4 à 5 minutes, jusqu'à ce qu'il soit tendre et encore bien vert.",
+        "3. J'éponge bien les filets de truite avec du papier absorbant, je les sale et je les poivre des deux côtés.",
+        "4. Je chauffe l'huile d'olive dans une poêle antiadhésive à feu moyen-vif. J'y dépose les filets côté peau et je les cuis 3 à 4 minutes sans les bouger, jusqu'à ce que la peau soit dorée et croustillante.",
+        "5. Je les retourne et je poursuis la cuisson 1 à 2 minutes. La chair doit être opaque et se défaire facilement à la fourchette, à 145 °F à cœur.",
+        "6. Je retire les filets et je baisse à feu moyen. Dans la même poêle, je fais fondre le beurre, j'ajoute le jus d'un demi-citron et le zeste, et je laisse mousser 30 secondes.",
+        "7. Je dresse les filets avec les pommes de terre et le brocoli, je nappe du beurre citronné et je parsème de persil. Je sers avec le reste du citron en quartiers."
+      ]
+    },
+    {
+      "id": "bifteck-surlonge-champignons",
+      "titre": "Bifteck de surlonge poêlé, champignons et pommes de terre rôties",
+      "phrase": "Je saisis le bifteck à feu vif, je fais sauter les champignons dans le même jus et je sers avec des pommes de terre rôties : un souper de semaine qui a des airs de bistro.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/bifteck-surlonge-champignons.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Bifteck de haut de surlonge désossé AAA Platinum Plus",
+          "magasin": "Metro",
+          "prix": "14,99 $/lb",
+          "prix_regulier": "23,99 $/lb"
+        },
+        {
+          "item": "Champignons blancs",
+          "magasin": "Super C",
+          "prix": "1,47 $",
+          "format": "227 g"
+        }
+      ],
+      "reutilisation": "Les restes de bifteck, tranchés finement, font un excellent sandwich chaud le lendemain.",
+      "ingredients": [
+        {
+          "quantite": "2",
+          "nom": "biftecks de haut de surlonge (environ 400 g)"
+        },
+        {
+          "quantite": "227 g",
+          "nom": "champignons blancs, tranchés"
+        },
+        {
+          "quantite": "1",
+          "nom": "petit oignon, émincé"
+        },
+        {
+          "quantite": "400 g",
+          "nom": "pommes de terre grelots"
+        },
+        {
+          "quantite": "200 g",
+          "nom": "haricots verts, équeutés"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "beurre"
+        },
+        {
+          "quantite": "1",
+          "nom": "gousse d'ail hachée"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je préchauffe le four à 425 °F. Je coupe les pommes de terre en deux, je les mélange avec 1 c. à soupe d'huile, du sel et du poivre, puis je les étale sur une plaque et je les rôtis 22 à 25 minutes, jusqu'à ce qu'elles soient dorées et tendres.",
+        "2. Je sors les biftecks du réfrigérateur 15 minutes avant la cuisson, je les éponge et je les assaisonne généreusement de sel et de poivre.",
+        "3. J'essuie les champignons avec un linge humide et je les tranche. J'émince l'oignon et j'équeute les haricots.",
+        "4. Je chauffe le reste de l'huile dans une grande poêle à feu vif. J'y saisis les biftecks 3 à 4 minutes par côté pour une cuisson médium-saignante, soit 145 °F à cœur. Je les dépose dans une assiette, je les couvre de papier d'aluminium et je les laisse reposer 5 minutes.",
+        "5. Pendant ce temps, je cuis les haricots à la vapeur 4 minutes.",
+        "6. Dans la même poêle, à feu moyen, je fais revenir l'oignon 2 minutes, puis les champignons 4 à 5 minutes, jusqu'à ce qu'ils soient dorés. J'ajoute l'ail et le beurre et je remue 1 minute.",
+        "7. Je tranche les biftecks contre le grain et je sers avec les champignons, les pommes de terre et les haricots."
+      ]
+    },
+    {
+      "id": "boulettes-veau-tomates",
+      "titre": "Boulettes de veau à la sauce tomate et spaghetti",
+      "phrase": "Des boulettes de veau tendres mijotées dans une sauce tomate maison : un classique réconfortant qui se prépare en une demi-heure.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/boulettes-veau-tomates.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Veau haché maigre",
+          "magasin": "IGA",
+          "prix": "4,99 $/lb"
+        },
+        {
+          "item": "Pâtes Barilla",
+          "magasin": "Maxi",
+          "prix": "1,69 $",
+          "prix_regulier": "2,50 $"
+        },
+        {
+          "item": "Carottes ou oignons (sac de 3 lb)",
+          "magasin": "Super C",
+          "prix": "1,48 $",
+          "prix_regulier": "2,99 $"
+        }
+      ],
+      "reutilisation": "Je double les boulettes et je congèle la moitié, sauce comprise, pour un autre soir.",
+      "ingredients": [
+        {
+          "quantite": "350 g",
+          "nom": "veau haché maigre"
+        },
+        {
+          "quantite": "1/3 tasse",
+          "nom": "chapelure"
+        },
+        {
+          "quantite": "1",
+          "nom": "œuf"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "parmesan râpé, plus un peu pour servir"
+        },
+        {
+          "quantite": "1",
+          "nom": "petit oignon, haché finement"
+        },
+        {
+          "quantite": "2",
+          "nom": "gousses d'ail hachées"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "origan séché"
+        },
+        {
+          "quantite": "1",
+          "nom": "boîte de tomates broyées (796 ml)"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "180 g",
+          "nom": "spaghetti"
+        },
+        {
+          "quantite": "quelques feuilles",
+          "nom": "basilic frais"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Dans un bol, je mélange le veau, la chapelure, l'œuf, le parmesan, la moitié de l'oignon haché, une gousse d'ail, la moitié de l'origan, du sel et du poivre. Je travaille juste assez pour que tout soit amalgamé.",
+        "2. Je forme environ 14 boulettes de la taille d'une noix, en me mouillant les mains.",
+        "3. Je chauffe l'huile dans une grande sauteuse à feu moyen-vif et j'y fais dorer les boulettes 4 à 5 minutes en les tournant. Je les retire.",
+        "4. Dans la même sauteuse, à feu moyen, je fais revenir le reste de l'oignon 3 minutes, puis l'ail et le reste de l'origan 30 secondes.",
+        "5. J'ajoute les tomates broyées, je sale et je poivre, puis je remets les boulettes dans la sauce. Je laisse mijoter à feu doux 12 à 15 minutes, jusqu'à ce que la sauce épaississe et que les boulettes atteignent 160 °F à cœur.",
+        "6. Pendant ce temps, je cuis les spaghetti dans l'eau bouillante salée selon le temps indiqué sur l'emballage, puis je les égoutte.",
+        "7. Je sers les pâtes nappées de sauce et de boulettes, avec du parmesan et du basilic."
+      ]
+    },
+    {
+      "id": "filets-porc-moutarde-pommes",
+      "titre": "Filet de porc à la moutarde de Dijon et pommes poêlées",
+      "phrase": "Le filet de porc reste juteux, les pommes caramélisent doucement et la sauce à la moutarde lie le tout : un accord d'ici que j'adore.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/filets-porc-moutarde-pommes.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Filets de porc frais",
+          "magasin": "Metro",
+          "prix": "5,99 $/lb",
+          "prix_regulier": "7,69 $/lb"
+        },
+        {
+          "item": "Pommes Compliments (1,81 kg)",
+          "magasin": "IGA",
+          "prix": "3,99 $",
+          "prix_regulier": "6,99 $"
+        },
+        {
+          "item": "Brocoli",
+          "magasin": "Metro",
+          "prix": "2,44 $",
+          "prix_regulier": "4,99 $"
+        }
+      ],
+      "reutilisation": "Les pommes en spécial serviront aussi pour une croustade en dessert.",
+      "ingredients": [
+        {
+          "quantite": "450 g",
+          "nom": "filet de porc"
+        },
+        {
+          "quantite": "2",
+          "nom": "pommes, coupées en quartiers"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "beurre"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1",
+          "nom": "échalote française, hachée"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "moutarde de Dijon"
+        },
+        {
+          "quantite": "1/2 tasse",
+          "nom": "bouillon de poulet"
+        },
+        {
+          "quantite": "1/4 tasse",
+          "nom": "crème 15 %"
+        },
+        {
+          "quantite": "500 g",
+          "nom": "pommes de terre, pour la purée"
+        },
+        {
+          "quantite": "1",
+          "nom": "couronne de brocoli"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je pèle les pommes de terre, je les coupe en cubes et je les cuis dans l'eau bouillante salée 15 minutes, jusqu'à ce qu'elles soient tendres. Je les égoutte et je les écrase avec un peu de beurre et de lait, du sel et du poivre.",
+        "2. Je pare le filet de porc en retirant la membrane argentée, puis je le sale et je le poivre.",
+        "3. Je chauffe l'huile dans une poêle allant au four, à feu moyen-vif, et je saisis le filet 2 à 3 minutes par face, jusqu'à ce qu'il soit bien doré.",
+        "4. Je mets la poêle au four préchauffé à 400 °F pendant 10 à 12 minutes, jusqu'à ce que le centre atteigne 145 °F. Je laisse reposer le filet 5 minutes sous une feuille de papier d'aluminium.",
+        "5. Pendant ce temps, je coupe les pommes en quartiers. Dans une autre poêle, je fais fondre le beurre à feu moyen et je les fais dorer 6 à 8 minutes, jusqu'à ce qu'elles soient tendres et caramélisées.",
+        "6. Dans la poêle du porc, à feu moyen, je fais revenir l'échalote 1 minute, je verse le bouillon et je gratte les sucs. J'ajoute la moutarde et la crème, puis je laisse réduire 3 minutes jusqu'à ce que la sauce nappe la cuillère.",
+        "7. Je cuis le brocoli à la vapeur 4 à 5 minutes.",
+        "8. Je tranche le filet et je sers avec la sauce, les pommes, la purée et le brocoli."
+      ]
+    },
+    {
+      "id": "riz-jambon-fume-ananas",
+      "titre": "Riz frit au jambon fumé, ananas et petits pois",
+      "phrase": "Avec du riz de la veille et le jambon fumé en spécial, je prépare un riz frit sucré-salé qui plaît toujours pour deux.",
+      "type": "semaine",
+      "temps": 20,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/riz-jambon-fume-ananas.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Jambon fumé P'tit Caprice Lafleur (550 g)",
+          "magasin": "Metro",
+          "prix": "8,99 $",
+          "prix_regulier": "15,49 $"
+        },
+        {
+          "item": "Œufs blancs, calibre gros (12)",
+          "magasin": "IGA",
+          "prix": "3,97 $",
+          "prix_regulier": "6,99 $"
+        }
+      ],
+      "reutilisation": "Le reste du jambon se garde pour des sandwichs ou une omelette.",
+      "ingredients": [
+        {
+          "quantite": "3 tasses",
+          "nom": "riz cuit, idéalement de la veille et froid"
+        },
+        {
+          "quantite": "200 g",
+          "nom": "jambon fumé, en dés"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "ananas en cubes"
+        },
+        {
+          "quantite": "1/2 tasse",
+          "nom": "petits pois surgelés"
+        },
+        {
+          "quantite": "2",
+          "nom": "œufs"
+        },
+        {
+          "quantite": "2",
+          "nom": "oignons verts, émincés"
+        },
+        {
+          "quantite": "1",
+          "nom": "gousse d'ail hachée"
+        },
+        {
+          "quantite": "1 1/2 c. à soupe",
+          "nom": "sauce soya"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile neutre"
+        }
+      ],
+      "etapes": [
+        "1. Je coupe le jambon en dés, l'ananas en cubes et j'émince les oignons verts. Si mon riz est frais, je l'étale sur une plaque et je le laisse refroidir 15 minutes pour qu'il sèche un peu.",
+        "2. Je chauffe la moitié de l'huile dans un wok ou une grande poêle à feu vif. J'y bats les œufs, je les brouille 1 minute jusqu'à ce qu'ils soient pris, puis je les réserve.",
+        "3. J'ajoute le reste de l'huile, puis le jambon, et je le fais dorer 2 à 3 minutes.",
+        "4. J'ajoute l'ail et les petits pois et je remue 1 minute.",
+        "5. J'ajoute le riz et je le fais sauter 3 à 4 minutes en l'écrasant un peu pour défaire les grains, jusqu'à ce qu'il soit bien chaud et légèrement croustillant par endroits.",
+        "6. J'ajoute l'ananas, la sauce soya et les œufs, je mélange 1 minute, puis je garnis d'oignons verts et je sers."
+      ]
+    },
+    {
+      "id": "oeufs-cocotte-epinards",
+      "titre": "Œufs en cocotte aux épinards et champignons, pain grillé",
+      "phrase": "Des œufs cuits doucement au four dans une sauce tomate aux épinards : un souper léger et économique pour un soir de semaine.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/oeufs-cocotte-epinards.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Œufs blancs, calibre gros (12)",
+          "magasin": "IGA",
+          "prix": "3,97 $",
+          "prix_regulier": "6,99 $"
+        },
+        {
+          "item": "Champignons blancs",
+          "magasin": "Super C",
+          "prix": "1,47 $",
+          "format": "227 g"
+        }
+      ],
+      "reutilisation": "Les œufs en spécial serviront aussi au riz frit au jambon.",
+      "ingredients": [
+        {
+          "quantite": "4",
+          "nom": "œufs"
+        },
+        {
+          "quantite": "227 g",
+          "nom": "champignons blancs, tranchés"
+        },
+        {
+          "quantite": "3 tasses",
+          "nom": "épinards frais"
+        },
+        {
+          "quantite": "1",
+          "nom": "oignon, haché"
+        },
+        {
+          "quantite": "1",
+          "nom": "gousse d'ail hachée"
+        },
+        {
+          "quantite": "1",
+          "nom": "boîte de tomates en dés (796 ml)"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "paprika"
+        },
+        {
+          "quantite": "1/2 c. à thé",
+          "nom": "cumin moulu"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "4 tranches",
+          "nom": "pain"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je préchauffe le four à 375 °F. J'essuie et je tranche les champignons, je hache l'oignon et l'ail, et je rince les épinards.",
+        "2. Je chauffe l'huile dans une grande poêle allant au four, à feu moyen. J'y fais revenir l'oignon 3 minutes, puis les champignons 5 minutes, jusqu'à ce qu'ils aient rendu leur eau et doré.",
+        "3. J'ajoute l'ail, le paprika et le cumin et je remue 30 secondes.",
+        "4. J'ajoute les tomates en dés, je sale et je poivre, puis je laisse mijoter 8 minutes pour que la sauce épaississe. J'incorpore les épinards et je les laisse fondre 1 à 2 minutes.",
+        "5. Je fais quatre petits creux dans la sauce et j'y casse un œuf dans chacun. Je sale légèrement les œufs.",
+        "6. Je mets la poêle au four 8 à 10 minutes, jusqu'à ce que les blancs soient pris et les jaunes encore coulants. Pour des œufs bien cuits, je prolonge de 2 à 3 minutes.",
+        "7. Je fais griller le pain et je sers directement dans la poêle."
+      ]
+    },
+    {
+      "id": "roti-francais-braise",
+      "titre": "Rôti français braisé aux carottes et à l'oignon",
+      "phrase": "Je saisis le rôti, puis je le laisse mijoter longuement avec les carottes et les oignons jusqu'à ce qu'il se défasse à la fourchette : le plat du dimanche par excellence.",
+      "type": "fin-de-semaine",
+      "temps": 180,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/roti-francais-braise.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Rôti français (intérieur de ronde)",
+          "magasin": "Metro",
+          "prix": "5,99 $/lb",
+          "prix_regulier": "13,69 $/lb"
+        },
+        {
+          "item": "Carottes ou oignons (sac de 3 lb)",
+          "magasin": "Super C",
+          "prix": "1,48 $",
+          "prix_regulier": "2,99 $"
+        }
+      ],
+      "reutilisation": "Le lendemain, le reste de rôti effiloché se réchauffe dans sa sauce pour des sandwichs chauds.",
+      "ingredients": [
+        {
+          "quantite": "1 kg",
+          "nom": "rôti français (intérieur de ronde)"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "farine"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "2",
+          "nom": "oignons, coupés en quartiers"
+        },
+        {
+          "quantite": "4",
+          "nom": "carottes, coupées en tronçons"
+        },
+        {
+          "quantite": "2",
+          "nom": "branches de céleri, en tronçons"
+        },
+        {
+          "quantite": "2",
+          "nom": "gousses d'ail écrasées"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "pâte de tomates"
+        },
+        {
+          "quantite": "2 tasses",
+          "nom": "bouillon de bœuf"
+        },
+        {
+          "quantite": "1",
+          "nom": "feuille de laurier"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "thym séché"
+        },
+        {
+          "quantite": "600 g",
+          "nom": "pommes de terre, pour la purée"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je préchauffe le four à 325 °F. J'éponge le rôti, je le sale et je le poivre, puis je le farine légèrement sur toutes les faces.",
+        "2. Je pèle les oignons et je les coupe en quartiers. Je pèle les carottes et je les coupe en gros tronçons, de même que le céleri.",
+        "3. Je chauffe l'huile dans une cocotte à feu moyen-vif et j'y saisis le rôti 3 à 4 minutes par face, jusqu'à ce qu'il soit bien doré. Je le retire.",
+        "4. Je baisse à feu moyen, j'ajoute les oignons et je les fais dorer 4 minutes. J'ajoute l'ail et la pâte de tomates et je remue 1 minute.",
+        "5. Je verse le bouillon en grattant les sucs, puis je remets le rôti dans la cocotte. J'ajoute le laurier et le thym, je couvre et je mets au four 1 h 30.",
+        "6. J'ajoute les carottes et le céleri, je couvre et je poursuis la cuisson 45 à 60 minutes, jusqu'à ce que le rôti se défasse facilement à la fourchette.",
+        "7. Pendant ce temps, je pèle les pommes de terre, je les cuis dans l'eau bouillante salée 18 à 20 minutes, puis je les écrase en purée avec un peu de beurre et de lait.",
+        "8. Je sors le rôti, je le laisse reposer 10 minutes, puis je le tranche. Si la sauce est trop liquide, je la fais réduire 5 minutes à feu moyen sur la cuisinière. Je sers avec les légumes et la purée."
+      ]
+    },
+    {
+      "id": "osso-buco-veau-gremolata",
+      "titre": "Osso buco de veau à la gremolata et risotto",
+      "phrase": "Des jarrets de veau braisés lentement dans une sauce tomate, terminés d'une gremolata citronnée et servis sur un risotto crémeux : mon repas d'occasion de la semaine.",
+      "type": "occasion",
+      "temps": 165,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/osso-buco-veau-gremolata.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Osso buco de veau de lait",
+          "magasin": "Metro",
+          "prix": "11,99 $/lb",
+          "prix_regulier": "16,99 $/lb"
+        },
+        {
+          "item": "Carottes ou oignons (sac de 3 lb)",
+          "magasin": "Super C",
+          "prix": "1,48 $",
+          "prix_regulier": "2,99 $"
+        }
+      ],
+      "reutilisation": "La moelle des os se tartine sur du pain grillé : un petit plaisir à ne pas laisser perdre.",
+      "ingredients": [
+        {
+          "quantite": "2",
+          "nom": "tranches d'osso buco de veau de lait (environ 700 g)"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "farine"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1",
+          "nom": "oignon, haché"
+        },
+        {
+          "quantite": "1",
+          "nom": "carotte, en petits dés"
+        },
+        {
+          "quantite": "1",
+          "nom": "branche de céleri, en petits dés"
+        },
+        {
+          "quantite": "2",
+          "nom": "gousses d'ail hachées"
+        },
+        {
+          "quantite": "1/2 tasse",
+          "nom": "vin blanc sec"
+        },
+        {
+          "quantite": "1",
+          "nom": "boîte de tomates en dés (398 ml)"
+        },
+        {
+          "quantite": "1 tasse",
+          "nom": "bouillon de poulet"
+        },
+        {
+          "quantite": "1",
+          "nom": "feuille de laurier"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "riz arborio"
+        },
+        {
+          "quantite": "3 tasses",
+          "nom": "bouillon de poulet chaud, pour le risotto"
+        },
+        {
+          "quantite": "1/4 tasse",
+          "nom": "parmesan râpé"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "beurre"
+        },
+        {
+          "quantite": "1",
+          "nom": "citron, zeste"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "persil frais haché"
+        },
+        {
+          "quantite": "1",
+          "nom": "petite gousse d'ail hachée finement, pour la gremolata"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je préchauffe le four à 325 °F. J'éponge les tranches d'osso buco, je fais 2 ou 3 petites entailles dans la membrane autour de l'os pour éviter qu'elles se recourbent, puis je les sale, je les poivre et je les farine.",
+        "2. Je chauffe l'huile dans une cocotte à feu moyen-vif et je dore les tranches 3 à 4 minutes par côté. Je les retire.",
+        "3. J'ajoute l'oignon, la carotte et le céleri et je les fais revenir 6 minutes à feu moyen. J'ajoute l'ail et je remue 30 secondes.",
+        "4. Je verse le vin blanc et je laisse réduire de moitié, environ 3 minutes.",
+        "5. J'ajoute les tomates, le bouillon et le laurier, puis je remets la viande. Le liquide doit arriver aux trois quarts de la hauteur des tranches. Je couvre et je braisé au four 2 heures à 2 h 15, jusqu'à ce que la viande se détache de l'os.",
+        "6. Pour le risotto, je fais revenir le riz 1 minute dans un peu d'huile, puis j'ajoute le bouillon chaud une louche à la fois, en remuant, en attendant que chaque louche soit absorbée, pendant 18 à 20 minutes. Hors du feu, j'incorpore le beurre et le parmesan.",
+        "7. Pour la gremolata, je mélange le zeste de citron, le persil et l'ail haché finement.",
+        "8. Je retire la viande, je fais réduire la sauce 5 minutes si elle est trop liquide, puis je sers l'osso buco sur le risotto, nappé de sauce et parsemé de gremolata."
+      ]
+    },
+    {
+      "id": "pave-boeuf-poivre-frites",
+      "titre": "Pavés de bœuf au poivre, sauce crémeuse et frites maison",
+      "phrase": "Une croûte de poivre concassé, une sauce crémeuse au poivre vert et des frites maison : un souper chic pour souligner une belle occasion.",
+      "type": "occasion",
+      "temps": 50,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/pave-boeuf-poivre-frites.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Bifteck de haut de surlonge désossé AAA Platinum Plus",
+          "magasin": "Metro",
+          "prix": "14,99 $/lb",
+          "prix_regulier": "23,99 $/lb"
+        }
+      ],
+      "ingredients": [
+        {
+          "quantite": "2",
+          "nom": "biftecks de haut de surlonge épais (environ 450 g)"
+        },
+        {
+          "quantite": "1 1/2 c. à soupe",
+          "nom": "poivre noir en grains, concassé"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "1",
+          "nom": "échalote française, hachée"
+        },
+        {
+          "quantite": "1/3 tasse",
+          "nom": "bouillon de bœuf"
+        },
+        {
+          "quantite": "1/2 tasse",
+          "nom": "crème 15 % ou 35 %"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "poivre vert en saumure, égoutté"
+        },
+        {
+          "quantite": "3",
+          "nom": "grosses pommes de terre Russet"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "huile, pour les frites"
+        },
+        {
+          "quantite": "100 g",
+          "nom": "mesclun"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel"
+        }
+      ],
+      "etapes": [
+        "1. Je préchauffe le four à 425 °F. Je coupe les pommes de terre en bâtonnets, je les rince à l'eau froide et je les éponge très bien.",
+        "2. Je mélange les bâtonnets avec l'huile et du sel, je les étale sur une plaque sans les superposer et je les cuis 30 à 35 minutes en les retournant à mi-cuisson, jusqu'à ce qu'ils soient dorés et croustillants.",
+        "3. J'éponge les biftecks, je les sale et je presse le poivre concassé sur les deux faces.",
+        "4. Je chauffe l'huile dans une poêle à feu vif et je saisis les biftecks 3 à 4 minutes par côté pour une cuisson médium-saignante, à 145 °F à cœur. Je les laisse reposer 5 minutes sous du papier d'aluminium.",
+        "5. Dans la même poêle, à feu moyen, je fais revenir l'échalote 1 minute. Je verse le bouillon et je gratte les sucs, puis j'ajoute la crème et le poivre vert. Je laisse réduire 3 à 4 minutes, jusqu'à ce que la sauce nappe la cuillère.",
+        "6. Je sers les pavés nappés de sauce, avec les frites et le mesclun."
+      ]
+    },
+    {
+      "id": "saute-crevettes-gingembre",
+      "titre": "Sauté de crevettes au gingembre, à l'ail et aux échalotes",
+      "phrase": "Une idée de Ricardo pour mettre en valeur les crevettes en spécial : je vous laisse découvrir la recette sur leur site.",
+      "type": "fin-de-semaine",
+      "temps": 35,
+      "url": "https://www.ricardocuisine.com/recettes/10955-saute-de-crevettes-au-gingembre-a-l-ail-et-aux-echalotes",
+      "ingredients_en_special": [
+        {
+          "item": "Crevettes blanches du Pacifique Irrésistible (340 g)",
+          "magasin": "Metro",
+          "prix": "5,99 $",
+          "prix_regulier": "11,99 $"
+        }
+      ]
+    },
+    {
+      "id": "osso-buco-porc-vin-rouge",
+      "titre": "Osso buco de porc au vin rouge",
+      "phrase": "Les jarrets de porc de la semaine se prêtent bien à ce mijoté de Ricardo, dont je vous laisse le lien d'origine.",
+      "type": "fin-de-semaine",
+      "temps": 175,
+      "url": "https://www.ricardocuisine.com/recettes/11492-osso-buco-de-porc-au-vin-rouge",
+      "ingredients_en_special": [
+        {
+          "item": "Jarrets de porc frais (osso buco)",
+          "magasin": "IGA",
+          "prix": "3,99 $/lb"
+        },
+        {
+          "item": "Carottes ou oignons (sac de 3 lb)",
+          "magasin": "Super C",
+          "prix": "1,48 $",
+          "prix_regulier": "2,99 $"
+        }
+      ]
+    },
+    {
+      "id": "tofu-croustillant-arachides",
+      "titre": "🌿 Tofu croustillant à la sauce aux arachides, brocoli et riz",
+      "phrase": "Je fais dorer le tofu jusqu'à ce qu'il croustille, puis je l'enrobe d'une sauce aux arachides crémeuse : un bol complet, coloré et nourrissant.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/tofu-croustillant-arachides.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Tofu nature ou fines herbes Unisoya (454 g)",
+          "magasin": "Maxi",
+          "prix": "2,88 $"
+        },
+        {
+          "item": "Couronne de brocoli",
+          "magasin": "Maxi",
+          "prix": "1,44 $"
+        }
+      ],
+      "reutilisation": "Le reste de sauce aux arachides se garde quelques jours au frigo et fait une vinaigrette pour une salade de chou.",
+      "ingredients": [
+        {
+          "quantite": "454 g",
+          "nom": "tofu extra-ferme"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "fécule de maïs"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "huile neutre"
+        },
+        {
+          "quantite": "1",
+          "nom": "couronne de brocoli, en bouquets"
+        },
+        {
+          "quantite": "1",
+          "nom": "poivron rouge, en lanières"
+        },
+        {
+          "quantite": "3 c. à soupe",
+          "nom": "beurre d'arachide"
+        },
+        {
+          "quantite": "1 1/2 c. à soupe",
+          "nom": "sauce soya"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "sirop d'érable"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "gingembre frais râpé"
+        },
+        {
+          "quantite": "1",
+          "nom": "gousse d'ail hachée"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "jus de lime"
+        },
+        {
+          "quantite": "3 à 4 c. à soupe",
+          "nom": "eau chaude"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "riz jasmin"
+        },
+        {
+          "quantite": "2 c. à soupe",
+          "nom": "arachides hachées"
+        },
+        {
+          "quantite": "quelques feuilles",
+          "nom": "coriandre fraîche"
+        }
+      ],
+      "etapes": [
+        "1. Je rince le riz, je le cuis avec 1 1/4 tasse d'eau : ébullition, puis 12 minutes à feu doux à couvert, et 5 minutes de repos.",
+        "2. J'égoutte le tofu, je l'enveloppe dans un linge propre et je le presse 10 minutes sous une assiette lourde. Je le coupe en cubes de 2 cm.",
+        "3. Je dépose les cubes dans un bol, je les saupoudre de fécule et je les tourne délicatement pour bien les enrober.",
+        "4. Pour la sauce, je fouette le beurre d'arachide, la sauce soya, le sirop d'érable, le gingembre, l'ail et le jus de lime, puis j'ajoute l'eau chaude jusqu'à obtenir une sauce lisse et nappante.",
+        "5. Je coupe le brocoli en bouquets et le poivron en lanières, puis je les fais cuire à la vapeur 4 à 5 minutes, jusqu'à ce qu'ils soient tendres mais croquants.",
+        "6. Je chauffe l'huile dans une grande poêle antiadhésive à feu moyen-vif. J'y fais dorer le tofu 8 à 10 minutes en le retournant souvent, jusqu'à ce que toutes les faces soient dorées et croustillantes.",
+        "7. Je baisse à feu doux, je verse la sauce et je remue délicatement 1 minute pour enrober le tofu.",
+        "8. Je sers le tofu et les légumes sur le riz, garnis d'arachides hachées et de coriandre."
+      ]
+    },
+    {
+      "id": "curry-pois-chiches-patates-douces",
+      "titre": "🌿 Curry de pois chiches, patates douces et épinards au lait de coco",
+      "phrase": "Un curry doux et parfumé où les patates douces fondent dans le lait de coco : je le sers sur du riz basmati pour un repas végétarien complet.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/curry-pois-chiches-patates-douces.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Lait de coco Lucky Koi (400 ml)",
+          "magasin": "Super C",
+          "prix": "0,99 $"
+        },
+        {
+          "item": "Patates douces ou céleri-rave",
+          "magasin": "Super C",
+          "prix": "1,49 $/lb",
+          "prix_regulier": "1,99 $/lb"
+        }
+      ],
+      "reutilisation": "Le curry se réchauffe très bien le lendemain et se congèle sans problème.",
+      "ingredients": [
+        {
+          "quantite": "1",
+          "nom": "boîte de pois chiches (540 ml), rincés et égouttés"
+        },
+        {
+          "quantite": "1",
+          "nom": "grosse patate douce, en cubes de 2 cm"
+        },
+        {
+          "quantite": "1",
+          "nom": "oignon, haché"
+        },
+        {
+          "quantite": "2",
+          "nom": "gousses d'ail hachées"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "gingembre frais râpé"
+        },
+        {
+          "quantite": "1 1/2 c. à soupe",
+          "nom": "poudre de cari"
+        },
+        {
+          "quantite": "1/2 c. à thé",
+          "nom": "curcuma"
+        },
+        {
+          "quantite": "1",
+          "nom": "boîte de lait de coco (400 ml)"
+        },
+        {
+          "quantite": "3 tasses",
+          "nom": "épinards frais"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "riz basmati"
+        },
+        {
+          "quantite": "1",
+          "nom": "lime, en quartiers"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel"
+        }
+      ],
+      "etapes": [
+        "1. Je rince le riz basmati, je le cuis avec 1 1/4 tasse d'eau : ébullition, puis 12 minutes à feu doux à couvert, et 5 minutes de repos.",
+        "2. Je pèle la patate douce et je la coupe en cubes de 2 cm. Je hache l'oignon et l'ail, je râpe le gingembre et je rince les pois chiches.",
+        "3. Je chauffe l'huile dans une grande casserole à feu moyen et j'y fais revenir l'oignon 4 minutes, jusqu'à ce qu'il soit translucide.",
+        "4. J'ajoute l'ail, le gingembre, la poudre de cari et le curcuma, et je remue 1 minute pour libérer les arômes.",
+        "5. J'ajoute la patate douce, les pois chiches et le lait de coco. Je sale, je porte à frémissement, puis je laisse mijoter à feu doux 15 à 18 minutes, jusqu'à ce que la patate douce soit tendre à la fourchette et que la sauce ait épaissi.",
+        "6. J'incorpore les épinards et je les laisse fondre 1 à 2 minutes. Je goûte et j'ajuste le sel.",
+        "7. Je sers sur le riz basmati avec des quartiers de lime."
+      ]
+    },
+    {
+      "id": "tacos-tempeh-chipotle",
+      "titre": "🌿 Tacos de tempeh au chipotle, haricots noirs et salsa de maïs",
+      "phrase": "Le tempeh émietté et glacé au chipotle devient savoureux et légèrement fumé : je le garnis de chou, de haricots noirs et d'avocat dans des tortillas chaudes.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/tacos-tempeh-chipotle.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Chou vert ou rouge",
+          "magasin": "Maxi",
+          "prix": "0,47 $/lb",
+          "prix_regulier": "0,75 $/lb"
+        }
+      ],
+      "reutilisation": "Le reste de chou émincé se conserve 3 jours au frigo pour une salade.",
+      "ingredients": [
+        {
+          "quantite": "250 g",
+          "nom": "tempeh"
+        },
+        {
+          "quantite": "1",
+          "nom": "piment chipotle en sauce adobo, haché"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "sauce adobo"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "sirop d'érable"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "sauce soya"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "cumin moulu"
+        },
+        {
+          "quantite": "1 c. à soupe",
+          "nom": "huile"
+        },
+        {
+          "quantite": "1",
+          "nom": "boîte de haricots noirs (540 ml), rincés et égouttés"
+        },
+        {
+          "quantite": "2 tasses",
+          "nom": "chou émincé"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "maïs en grains"
+        },
+        {
+          "quantite": "1",
+          "nom": "lime"
+        },
+        {
+          "quantite": "1",
+          "nom": "avocat, tranché"
+        },
+        {
+          "quantite": "6",
+          "nom": "petites tortillas de maïs ou de blé"
+        },
+        {
+          "quantite": "quelques feuilles",
+          "nom": "coriandre fraîche"
+        }
+      ],
+      "etapes": [
+        "1. Je coupe le tempeh en tranches, je le dépose dans une marguerite et je le fais cuire à la vapeur 10 minutes pour l'attendrir et adoucir son goût. Je l'émiette ensuite grossièrement à la fourchette.",
+        "2. Dans un bol, je mélange le chipotle haché, la sauce adobo, le sirop d'érable, la sauce soya et le cumin.",
+        "3. Je chauffe l'huile dans une poêle à feu moyen-vif, j'y fais dorer le tempeh émietté 5 minutes, puis je verse la sauce et je poursuis 2 à 3 minutes en remuant, jusqu'à ce que le tempeh soit bien enrobé et légèrement caramélisé.",
+        "4. Je réchauffe les haricots noirs dans une petite casserole avec une pincée de sel et un peu de cumin, 5 minutes.",
+        "5. Pour la salsa, je mélange le chou émincé et le maïs avec le jus de la lime et une pincée de sel.",
+        "6. Je réchauffe les tortillas dans une poêle sèche 30 secondes par côté.",
+        "7. Je garnis les tortillas de haricots, de tempeh, de salsa, d'avocat et de coriandre, et je sers avec le reste de la lime."
+      ]
+    },
+    {
+      "id": "mujaddara-lentilles-oignons",
+      "titre": "🌿 Mujaddara de lentilles et riz, oignons caramélisés",
+      "phrase": "Des lentilles, du riz et des oignons longuement dorés : un classique du Moyen-Orient simple et réconfortant, que je sers avec une salade de concombre et du yogourt.",
+      "type": "semaine",
+      "temps": 30,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/mujaddara-lentilles-oignons.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Concombre sans pépins",
+          "magasin": "IGA",
+          "prix": "1,29 $",
+          "prix_regulier": "2,99 $"
+        },
+        {
+          "item": "Yogourt Liberté Méditerranée (500 g)",
+          "magasin": "IGA",
+          "prix": "2,99 $",
+          "prix_regulier": "5,79 $"
+        },
+        {
+          "item": "Carottes ou oignons (sac de 3 lb)",
+          "magasin": "Super C",
+          "prix": "1,48 $",
+          "prix_regulier": "2,99 $"
+        }
+      ],
+      "reutilisation": "Le yogourt en spécial accompagne aussi les repas végétariens de la semaine en petite sauce.",
+      "ingredients": [
+        {
+          "quantite": "3/4 tasse",
+          "nom": "lentilles vertes ou brunes sèches, rincées"
+        },
+        {
+          "quantite": "3/4 tasse",
+          "nom": "riz blanc à grain long"
+        },
+        {
+          "quantite": "3",
+          "nom": "oignons, émincés finement"
+        },
+        {
+          "quantite": "3 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1 c. à thé",
+          "nom": "cumin moulu"
+        },
+        {
+          "quantite": "1/2 c. à thé",
+          "nom": "cannelle moulue (facultatif)"
+        },
+        {
+          "quantite": "1",
+          "nom": "concombre, en dés"
+        },
+        {
+          "quantite": "2",
+          "nom": "tomates, en dés"
+        },
+        {
+          "quantite": "1/2 tasse",
+          "nom": "yogourt nature"
+        },
+        {
+          "quantite": "2",
+          "nom": "pains pitas"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je rince les lentilles, je les mets dans une casserole avec 3 tasses d'eau, je porte à ébullition et je les cuis 12 minutes à feu doux : elles doivent être presque tendres.",
+        "2. Pendant ce temps, j'émince finement les oignons. Je chauffe l'huile d'olive dans une grande poêle à feu moyen et je fais dorer les oignons 15 à 18 minutes en remuant souvent, jusqu'à ce qu'ils soient bien caramélisés et brun foncé. J'en réserve le tiers pour la garniture.",
+        "3. J'ajoute le riz rincé, le cumin et la cannelle aux lentilles, je sale et je poivre, puis je poursuis la cuisson à couvert à feu doux 15 minutes, jusqu'à ce que le riz soit tendre et le liquide absorbé.",
+        "4. J'incorpore les oignons restants au mélange de lentilles et de riz, puis je laisse reposer 5 minutes à couvert.",
+        "5. Je coupe le concombre et les tomates en dés, je les sale légèrement et je les mélange.",
+        "6. Je réchauffe les pitas. Je sers la mujaddara garnie des oignons réservés, avec la salade, le yogourt et les pitas."
+      ]
+    },
+    {
+      "id": "pates-haricots-blancs-romarin",
+      "titre": "🌿 Pâtes aux haricots blancs, tomates cerises, épinards et romarin",
+      "phrase": "Des haricots blancs écrasés en partie pour une sauce onctueuse, des tomates qui éclatent et du romarin : un plat italien végétarien tout simple.",
+      "type": "semaine",
+      "temps": 25,
+      "original": true,
+      "photo": "assets/billets/2027-01-02/pates-haricots-blancs-romarin.jpg",
+      "ingredients_en_special": [
+        {
+          "item": "Pâtes Barilla",
+          "magasin": "Maxi",
+          "prix": "1,69 $",
+          "prix_regulier": "2,50 $"
+        },
+        {
+          "item": "Huile d'olive Bertolli (1 L)",
+          "magasin": "IGA",
+          "prix": "10,99 $",
+          "prix_regulier": "18,99 $"
+        }
+      ],
+      "reutilisation": "L'huile d'olive en spécial servira longtemps pour les vinaigrettes et les cuissons.",
+      "ingredients": [
+        {
+          "quantite": "180 g",
+          "nom": "pâtes courtes (rigatonis ou penne)"
+        },
+        {
+          "quantite": "1",
+          "nom": "boîte de haricots blancs (540 ml), rincés et égouttés"
+        },
+        {
+          "quantite": "250 g",
+          "nom": "tomates cerises, coupées en deux"
+        },
+        {
+          "quantite": "3 tasses",
+          "nom": "épinards frais"
+        },
+        {
+          "quantite": "3",
+          "nom": "gousses d'ail, tranchées"
+        },
+        {
+          "quantite": "1",
+          "nom": "branche de romarin frais"
+        },
+        {
+          "quantite": "3 c. à soupe",
+          "nom": "huile d'olive"
+        },
+        {
+          "quantite": "1/4 c. à thé",
+          "nom": "flocons de piment (facultatif)"
+        },
+        {
+          "quantite": "3 c. à soupe",
+          "nom": "parmesan râpé"
+        },
+        {
+          "quantite": "au goût",
+          "nom": "sel et poivre"
+        }
+      ],
+      "etapes": [
+        "1. Je porte une grande casserole d'eau salée à ébullition et j'y cuis les pâtes selon le temps indiqué sur l'emballage, jusqu'à ce qu'elles soient al dente. Avant de les égoutter, je réserve 1/2 tasse d'eau de cuisson.",
+        "2. Pendant ce temps, je rince les haricots, je coupe les tomates en deux, je tranche l'ail et j'effeuille le romarin.",
+        "3. Je chauffe l'huile d'olive dans une grande poêle à feu moyen. J'y fais revenir l'ail, le romarin et les flocons de piment 1 à 2 minutes, sans laisser brunir l'ail.",
+        "4. J'ajoute les tomates et je les cuis 4 à 5 minutes, jusqu'à ce qu'elles ramollissent et commencent à éclater.",
+        "5. J'ajoute les haricots, je sale et je poivre, puis j'en écrase environ le tiers à la fourchette pour épaissir la sauce. Je laisse mijoter 3 minutes.",
+        "6. J'ajoute les épinards et je les laisse fondre 1 minute.",
+        "7. J'ajoute les pâtes et un peu d'eau de cuisson, je mélange 1 minute pour bien enrober, puis je sers avec le parmesan."
+      ]
+    }
+  ]
+}

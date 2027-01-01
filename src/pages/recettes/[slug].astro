@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RecetteComplete from '../../components/RecetteComplete.astro';
+import FeuilleVegetarienne from '../../components/FeuilleVegetarienne.astro';
 import { lireToutesLesRecettes, formaterDateLongue } from '../../lib/billets.mjs';
 
 export async function getStaticPaths() {
@@ -41,7 +42,7 @@ const ancien = billet.rabais_visibles === false;
         <span>{recette.titre}</span>
       </nav>
       <p class="eyebrow"><span class="eyebrow-dot"></span>Pour 2 · {recette.temps} min</p>
-      <h1 style="margin-top:8px;">{recette.titre}</h1>
+      <h1 style="margin-top:8px;">{recette.titre}<FeuilleVegetarienne visible={recette.vegetarien} /></h1>
       <RecetteComplete recette={recette} />
     </div>
   </section>

@@ -93,6 +93,55 @@ function assurerPlace(doc, hauteur) {
   if (doc.y + hauteur > doc.page.height - 56) doc.addPage();
 }
 
+function dessinerFeuilleBlanche(doc, x, y, taille) {
+  const s = taille / 12;
+  doc.save();
+  doc.fillColor('#FFFFFF');
+  doc.moveTo(x + 3 * s, y + 10 * s)
+    .quadraticCurveTo(x, y + 5 * s, x + 4 * s, y + 1 * s)
+    .quadraticCurveTo(x + 12 * s, y + 1 * s, x + 11 * s, y + 7 * s)
+    .quadraticCurveTo(x + 8 * s, y + 12 * s, x + 3 * s, y + 10 * s)
+    .fill();
+  doc.restore();
+}
+
+function dessinerPastilleVege(doc, x, y, hauteur) {
+  const texte = 'Végé';
+  doc.font('Sans-Bold').fontSize(Math.max(9, hauteur - 4));
+  const largeurTexte = doc.widthOfString(texte);
+  const largeur = 8 + hauteur - 2 + 4 + largeurTexte + 8;
+  doc.save();
+  doc.roundedRect(x, y, largeur, hauteur, hauteur / 2).fill('#128A3C');
+  dessinerFeuilleBlanche(doc, x + 6, y + 2, hauteur - 4);
+  doc.fillColor('#FFFFFF').font('Sans-Bold').fontSize(Math.max(9, hauteur - 5));
+  doc.text(texte, x + hauteur + 4, y + (hauteur - Math.max(9, hauteur - 5)) / 2 - 0.5, {
+    lineBreak: false,
+  });
+  doc.restore();
+  return largeur;
+}
+
+function ecrireTitreRecette(doc, recette, options = {}) {
+  const taille = options.taille ?? 11;
+  const police = options.police ?? 'Sans-Bold';
+  doc.font(police).fontSize(taille).fillColor(options.couleur ?? COULEURS.encre);
+  if (recette.vegetarien !== true) {
+    doc.text(recette.titre, { width: doc.page.width - 96 });
+    return;
+  }
+  const hauteurPastille = Math.max(14, taille + 2);
+  doc.font('Sans-Bold').fontSize(Math.max(9, hauteurPastille - 4));
+  const largeurPastille = 8 + hauteurPastille - 2 + 4 + doc.widthOfString('Végé') + 8;
+  doc.font(police).fontSize(taille).fillColor(options.couleur ?? COULEURS.encre);
+  const y = doc.y;
+  const largeurTitreMax = doc.page.width - 96 - largeurPastille - 8;
+  doc.text(recette.titre, 48, y, { width: largeurTitreMax });
+  const finTitre = Math.min(doc.widthOfString(recette.titre), largeurTitreMax);
+  dessinerPastilleVege(doc, 48 + finTitre + 8, y - 1, hauteurPastille);
+  doc.x = 48;
+  doc.y = Math.max(doc.y, y + Math.max(taille, hauteurPastille) + 4);
+}
+
 function titreSection(doc, texte) {
   assurerPlace(doc, 28);
   doc.moveDown(0.4);
@@ -144,7 +193,7 @@ function ecrireCarte(doc, recette) {
   const badges = [libelleType(recette.type), `${recette.temps} min`, 'Pour 2'];
   if (recette.complete) badges.push('Recette de Paul');
   if (recette.exemple) badges.push('EXEMPLE');
-  paragraphe(doc, recette.titre, { gras: true, taille: 11 });
+  ecrireTitreRecette(doc, recette, { taille: 11 });
   paragraphe(doc, badges.join('  ·  '), { taille: 8, couleur: COULEURS.doux });
   paragraphe(doc, recette.phrase, { italique: true, taille: 9 });
   for (const item of recette.ingredients_en_special ?? []) {
@@ -162,7 +211,10 @@ function ecrireCarte(doc, recette) {
 
 function ecrireOriginale(doc, recette) {
   assurerPlace(doc, 60);
-  titreSection(doc, recette.titre);
+  assurerPlace(doc, 28);
+  doc.moveDown(0.4);
+  ecrireTitreRecette(doc, recette, { taille: 13, police: 'Serif-Bold', couleur: COULEURS.sapin });
+  doc.moveDown(0.25);
   paragraphe(doc, 'Recette de Paul', { gras: true, taille: 9, couleur: COULEURS.sapin });
   paragraphe(doc, recette.phrase, { italique: true, taille: 9 });
   const resume = texteResumeSpecial(recette);
@@ -262,7 +314,7 @@ async function pdfRecette(recette, billet) {
   paragraphe(doc, LEGENDE_PHOTO, { taille: 8, couleur: COULEURS.doux });
   doc.moveDown(0.3);
 
-  doc.font('Serif-Bold').fontSize(16).fillColor(COULEURS.encre).text(recette.titre);
+  ecrireTitreRecette(doc, recette, { taille: 16, police: 'Serif-Bold' });
   paragraphe(doc, `Recette de Paul  ·  ${recette.temps} min  ·  Pour 2`, { taille: 10, couleur: COULEURS.doux });
   doc.moveDown(0.2);
   paragraphe(doc, `Note de Paul : ${recette.phrase}`, { italique: true, taille: 10 });
