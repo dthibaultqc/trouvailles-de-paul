@@ -1114,6 +1114,65 @@ h3 {
 }
 
 /* Store blocks in Billet */
+.store-tablist {
+  display: none;
+}
+
+.store-tabs.onglets-prets .store-tablist {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.store-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.store-tab img {
+  display: block;
+  width: auto;
+  height: 32px;
+  max-width: 108px;
+}
+
+.store-tab-maxi {
+  background: #111111;
+  border-color: #111111;
+}
+
+.store-tab-super-c {
+  background: #d81e05;
+  border-color: #d81e05;
+}
+
+.store-tab[aria-selected="true"] {
+  border-color: var(--green-deep);
+  box-shadow: 0 0 0 3px rgba(19, 58, 42, 0.16);
+}
+
+.store-tab-maxi[aria-selected="true"],
+.store-tab-super-c[aria-selected="true"] {
+  box-shadow: 0 0 0 3px rgba(19, 58, 42, 0.22);
+}
+
+.store-tabs.onglets-prets .store-block[hidden] {
+  display: none;
+}
+
 .stores-stack {
   display: flex;
   flex-direction: column;
@@ -1466,6 +1525,19 @@ h3 {
   .store-items-grid.cols-3 {
     grid-template-columns: 1fr;
   }
+  .store-tabs.onglets-prets .store-tablist {
+    gap: 6px;
+  }
+  .store-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    padding: 8px 6px;
+  }
+  .store-tab img {
+    height: 26px;
+    max-width: 100%;
+  }
   .recipe-footer {
     flex-direction: column;
     align-items: flex-start;
@@ -1614,8 +1686,12 @@ h3 {
   .frise,
   .site-footer,
   .no-print,
-  .skip {
+  .skip,
+  .store-tablist {
     display: none !important;
+  }
+  .store-tabs.onglets-prets .store-block[hidden] {
+    display: block !important;
   }
   body {
     background: white;
