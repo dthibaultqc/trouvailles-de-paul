@@ -1136,9 +1136,11 @@ h3 {
   min-width: 92px;
   min-height: 56px;
   padding: 8px 14px;
-  border: 2px solid var(--border);
+  border: 2px solid #E3D9C7;
   border-radius: 14px;
   background: #FFFFFF;
+  color-scheme: only light;
+  forced-color-adjust: none;
   cursor: pointer;
 }
 
@@ -1147,6 +1149,8 @@ h3 {
   width: auto;
   height: 32px;
   max-width: 108px;
+  color-scheme: only light;
+  forced-color-adjust: none;
 }
 
 .store-tab-maxi {

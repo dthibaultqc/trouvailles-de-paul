@@ -19,7 +19,16 @@ test('les logos officiels des épiceries sont des SVG locaux aux couleurs de la 
     assert.match(svg, /<svg[\s>]/);
     assert.match(svg, new RegExp(couleur, 'i'));
     assert.doesNotMatch(svg, /favicon/i);
+    assert.doesNotMatch(svg, /currentColor|mix-blend|filter:|invert\(/i);
+    assert.doesNotMatch(svg, /fill="white"/i);
   }
+  const css = await readFile('src/styles/global.css', 'utf8');
+  assert.match(css, /\.store-tab \{[\s\S]*?background: #FFFFFF;/);
+  assert.match(css, /\.store-tab-maxi \{[\s\S]*?background: #111111;/);
+  assert.match(css, /\.store-tab-super-c \{[\s\S]*?background: #d81e05;/);
+  assert.match(css, /\.store-tab \{[\s\S]*?color-scheme: only light;/);
+  assert.match(css, /\.store-tab img \{[\s\S]*?color-scheme: only light;/);
+  assert.doesNotMatch(css, /prefers-color-scheme/);
 });
 
 test('le billet courant affiche des onglets de rabais, le PDF et les archives restent inchangés', async () => {
