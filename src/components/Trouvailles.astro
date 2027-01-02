@@ -3,11 +3,27 @@ import { pourcentageRabais, trouvaillesParEpicerie } from '../lib/economies.mjs'
 import { EPICERIES } from '../lib/constants.mjs';
 import { libelleValidite } from '../lib/normaliser.mjs';
 
+const LOGOS = {
+  IGA: { src: '/logos/iga.svg', largeur: 78, hauteur: 40 },
+  Maxi: { src: '/logos/maxi.svg', largeur: 106, hauteur: 41 },
+  'Super C': { src: '/logos/superc.svg', largeur: 115, hauteur: 48 },
+  Metro: { src: '/logos/metro.svg', largeur: 115, hauteur: 48 },
+};
+
 const { billet } = Astro.props;
 const groupes = trouvaillesParEpicerie(billet.trouvailles);
 const deals = new Set(billet.meilleurs_deals ?? []);
 const ordre = EPICERIES.filter((nom) => groupes.some((g) => g.epicerie === nom));
 const validite = libelleValidite(billet);
+
+function idMagasin(nom) {
+  return nom
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 ---
 <section class="section-tight" id="trouvailles">
   <div class="container">
@@ -19,49 +35,112 @@ const validite = libelleValidite(billet);
         <p>Le prix régulier et la pastille de rabais n'apparaissent que si la circulaire les indique.</p>
       </div>
     </div>
-    <div class="stores-stack">
-      {ordre.map((nom, index) => {
-        const groupe = groupes.find((g) => g.epicerie === nom);
-        return (
-          <section class="store-block">
-            <div class="store-block-head">
-              <div class="store-block-title">
-                <span class="store-tag"><span class="store-tag-num">{String(index + 1).padStart(2, '0')}</span> {nom}</span>
-                <span class="store-block-count">{groupe.items.length} trouvaille{groupe.items.length > 1 ? 's' : ''}</span>
+    <div class="store-tabs" data-store-tabs>
+      <div class="store-tablist" role="tablist" aria-label="Rabais par épicerie">
+        {ordre.map((nom, index) => {
+          const slug = idMagasin(nom);
+          const logo = LOGOS[nom];
+          return (
+            <button
+              type="button"
+              class:list={['store-tab', `store-tab-${slug}`]}
+              role="tab"
+              id={`onglet-${slug}`}
+              aria-controls={`panneau-${slug}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <img src={logo.src} alt={nom} width={logo.largeur} height={logo.hauteur} />
+            </button>
+          );
+        })}
+      </div>
+      <div class="stores-stack">
+        {ordre.map((nom, index) => {
+          const groupe = groupes.find((g) => g.epicerie === nom);
+          const slug = idMagasin(nom);
+          return (
+            <section
+              class="store-block"
+              id={`panneau-${slug}`}
+              role="tabpanel"
+              aria-labelledby={`onglet-${slug}`}
+              data-store-panel={slug}
+            >
+              <div class="store-block-head">
+                <div class="store-block-title">
+                  <span class="store-tag"><span class="store-tag-num">{String(index + 1).padStart(2, '0')}</span> {nom}</span>
+                  <span class="store-block-count">{groupe.items.length} trouvaille{groupe.items.length > 1 ? 's' : ''}</span>
+                </div>
+                {validite && <span class="special-validity">{validite}</span>}
               </div>
-              {validite && <span class="special-validity">{validite}</span>}
-            </div>
-            <div class="store-items-grid">
-              {groupe.items.map((item) => {
-                const pct = pourcentageRabais(item);
-                return (
-                  <article class="store-item">
-                    <div>
-                      <div class="store-item-top">
-                        <div>
-                          <div class="store-item-name">{item.produit}</div>
-                          {item.format && <div class="store-item-sub">{item.format}</div>}
+              <div class="store-items-grid">
+                {groupe.items.map((item) => {
+                  const pct = pourcentageRabais(item);
+                  return (
+                    <article class="store-item">
+                      <div>
+                        <div class="store-item-top">
+                          <div>
+                            <div class="store-item-name">{item.produit}</div>
+                            {item.format && <div class="store-item-sub">{item.format}</div>}
+                          </div>
+                          <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                            {pct != null && <span class="save-badge">-{pct} %</span>}
+                            {deals.has(item.id) && <span class="badge-deal">Meilleur deal</span>}
+                          </div>
                         </div>
-                        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-                          {pct != null && <span class="save-badge">-{pct} %</span>}
-                          {deals.has(item.id) && <span class="badge-deal">Meilleur deal</span>}
+                        <div class="price-row" style="margin-top:10px;">
+                          <span class="price-special">{item.prix}</span>
+                          {item.prix_regulier && <span class="price-regular">rég. {item.prix_regulier}</span>}
                         </div>
                       </div>
-                      <div class="price-row" style="margin-top:10px;">
-                        <span class="price-special">{item.prix}</span>
-                        {item.prix_regulier && <span class="price-regular">rég. {item.prix_regulier}</span>}
-                      </div>
-                    </div>
-                    {item.pourquoi_jaime && (
-                      <div class="store-item-why"><strong>Pourquoi j'aime :</strong> {item.pourquoi_jaime}</div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+                      {item.pourquoi_jaime && (
+                        <div class="store-item-why"><strong>Pourquoi j'aime :</strong> {item.pourquoi_jaime}</div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  const racine = document.querySelector('[data-store-tabs]');
+  if (racine) {
+    const onglets = [...racine.querySelectorAll('[role="tab"]')];
+    const panneaux = [...racine.querySelectorAll('[role="tabpanel"]')];
+
+    function activer(index, deplacerFocus = false) {
+      onglets.forEach((onglet, i) => {
+        const actif = i === index;
+        onglet.setAttribute('aria-selected', actif ? 'true' : 'false');
+        onglet.tabIndex = actif ? 0 : -1;
+        if (panneaux[i]) panneaux[i].hidden = !actif;
+      });
+      if (deplacerFocus) onglets[index]?.focus();
+    }
+
+    racine.classList.add('onglets-prets');
+    activer(0);
+
+    onglets.forEach((onglet, index) => {
+      onglet.addEventListener('click', () => activer(index));
+      onglet.addEventListener('keydown', (event) => {
+        let suivant = index;
+        if (event.key === 'ArrowRight') suivant = (index + 1) % onglets.length;
+        else if (event.key === 'ArrowLeft') suivant = (index - 1 + onglets.length) % onglets.length;
+        else if (event.key === 'Home') suivant = 0;
+        else if (event.key === 'End') suivant = onglets.length - 1;
+        else return;
+        event.preventDefault();
+        activer(suivant, true);
+      });
+    });
+  }
+</script>
